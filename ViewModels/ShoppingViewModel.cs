@@ -93,6 +93,8 @@ namespace HarryPotterPotions.ViewModels
 
         private void OnShoppingCartChanged(object? sender, NotifyCollectionChangedEventArgs e)
         {
+            // This method runs whenever items are added, removed, moved, or cleared
+            CalculateTotalPriceShoppingCart();
             if (e.OldItems != null)
             {
                 foreach (Item item in e.OldItems)
