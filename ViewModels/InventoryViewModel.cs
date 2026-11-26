@@ -18,7 +18,7 @@ namespace HarryPotterPotions.ViewModels
 
         private readonly SQLService _sqlService;
         private readonly Repository _repository;
-        public ObservableCollection<Item> Inventory => _repository.Inventory;
+        public ObservableCollection<CartItem> ShoppingCart => _repository.ShoppingCart;
         public Command ButtonRefreshCommand { get; private set; }
         public Command ButtonSaveCommand { get; private set; }
         public Command ButtonDeleteCommand { get; private set; }
@@ -54,32 +54,32 @@ namespace HarryPotterPotions.ViewModels
             ButtonRefreshCommand = new Command(async () => await SeeItemsAsync());
             ////ButtonRefreshCommand.CanExecute
             SearchCommand = new Command(async () => await SearchItemByNameAsync());
-            EditQuantityCommand = new Command<Item>(async (item) => await UpdateItemQuantityAsync(item, item.Quantity));
-            ButtonSaveCommand = new Command<Item>(async (newItem) => await SaveItemAsync(newItem));
+            EditQuantityCommand = new Command<CartItem>(async (item) => await UpdateItemQuantityAsync(item, item.Quantity));
+            ButtonSaveCommand = new Command<CartItem>(async (newItem) => await SaveItemAsync(newItem));
 
-            ButtonDeleteCommand = new Command<Item>(async (item) => await RemoveItemAsync(item));
+            ButtonDeleteCommand = new Command<CartItem>(async (item) => await RemoveItemAsync(item));
         }
 
         public async Task SeeItemsAsync()
         {
             //SearchText = string.Empty; // Clear the search text when refreshing the inventory
-            Inventory.Clear();
+            ShoppingCart.Clear();
             var items = await _sqlService.BrowseItemsAsync();
             foreach (var item in items)
             {
-                Inventory.Add(item);
+                ShoppingCart.Add(item);
             }
         }
 
         public async Task SearchItemByNameAsync()
         {
-            Inventory.Clear();
+            ShoppingCart.Clear();
             var items = await _sqlService.FindItemByNameWildcardAsync(SearchText);
             if (items != null)
             {
                 foreach (var item in items)
                 {
-                    Inventory.Add(item);
+                    ShoppingCart.Add(item);
                 }
             }
         }
@@ -87,18 +87,18 @@ namespace HarryPotterPotions.ViewModels
 
 
         //TODO: Add a method to save a new ingredient to the database and update the Inventory collection
-        public async Task SaveItemAsync(Item newItem)
+        public async Task SaveItemAsync(CartItem newItem)
         {
-            Inventory.Add(newItem);
+            ShoppingCart.Add(newItem);
             int result = await _sqlService.AddItemAsync(newItem);
             if (result != 1)
             {
-                Inventory.Remove(newItem);
+                ShoppingCart.Remove(newItem);
                 //add some error handling here, maybe a message box to the user
             }
         }
 
-        public async Task RemoveItemAsync(Item item)
+        public async Task RemoveItemAsync(CartItem item)
         {
             if (item == null)
                 return;
@@ -106,11 +106,11 @@ namespace HarryPotterPotions.ViewModels
             int result = await _sqlService.DeleteItemAsync(item);
             if (result == 1)
             {
-                Inventory.Remove(item);
+                ShoppingCart.Remove(item);
             }
         }
 
-        public async Task UpdateItemQuantityAsync(Item item, int newQuantity)
+        public async Task UpdateItemQuantityAsync(CartItem item, int newQuantity)
         {
             int itemId = item.Id;
             newQuantity = item.Quantity; // Assuming you want to use the updated quantity from the item object
@@ -122,7 +122,7 @@ namespace HarryPotterPotions.ViewModels
 
                 //item.Quantity = newQuantity;
 
-                OnPropertyChanged(nameof(Inventory)); // Notify that the Inventory collection has changed
+                OnPropertyChanged(nameof(ShoppingCart)); // Notify that the Inventory collection has changed
             }
             SeeItemsAsync(); // Refresh the inventory to reflect the updated quantity
         }

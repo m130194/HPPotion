@@ -12,7 +12,12 @@ namespace HarryPotterPotions.Models
     {
         [PrimaryKey, AutoIncrement]
         public int Id { get; set; }
-        public Ingredient Ingredient { get; set; } //how to fix errors with being readonly?
+
+        //[ManyToOne("IngredientKey")]
+        public Ingredient Ingredient { get; }
+
+
+        //public string Type { get; set; }
 
         private int _quantity;
         public int Quantity
@@ -23,7 +28,7 @@ namespace HarryPotterPotions.Models
                 if (_quantity != value)
                 {
                     _quantity = value;
-                    OnPropertyChanged(nameof(Quantity));
+                    OnPropertyChanged();
                     OnPropertyChanged(nameof(ItemPrice));
                     
                 }

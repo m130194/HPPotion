@@ -25,24 +25,7 @@ namespace HarryPotterPotions.ViewModels
         public List<Ingredient> Ingredients =>
             _repository.Ingredients;
 
-        public ObservableCollection<Item> ShoppingCart => _repository.ShoppingCart;
-
-        public ObservableCollection<Item> Inventory => _repository.Inventory;
-
-        //public int TotalCartPrice => _repository.TotalCartPrice;
-
-        //public int TotalCartPrice
-        //{
-        //    get
-        //    {
-        //        int totalPrice = 0;
-        //        foreach (Item item in ShoppingCart)
-        //        {
-        //            totalPrice += item.ItemPrice;
-        //        }
-        //        return totalPrice;
-        //    }
-        //}
+        public ObservableCollection<CartItem> ShoppingCart => _repository.ShoppingCart;
 
         private int _totalCartPrice;
 
@@ -64,7 +47,7 @@ namespace HarryPotterPotions.ViewModels
         public Command HandleIngredientClickedAddCommand { get; private set; }
         public Command ButtonDeleteItemFromShoppingCartCommand { get; private set; }
 
-        //public Command ButtonAddItemsToInventoryCommand { get; private set; }
+        public Command ButtonAddCartItemsToInventoryCommand { get; private set; }
 
 
 
@@ -83,9 +66,9 @@ namespace HarryPotterPotions.ViewModels
         {
             // add the code here which calculates the shopping cart total price
             int totalPrice = 0;
-            foreach (Item item in ShoppingCart)
+            foreach (CartItem item in ShoppingCart)
             {
-                totalPrice += item.ItemPrice;
+                totalPrice += item.Price;
             }
             TotalCartPrice = totalPrice;
         }
@@ -97,13 +80,13 @@ namespace HarryPotterPotions.ViewModels
             CalculateTotalPriceShoppingCart();
             if (e.OldItems != null)
             {
-                foreach (Item item in e.OldItems)
+                foreach (CartItem item in e.OldItems)
                     item.PropertyChanged -= OnItemPropertyChanged;
             }
 
             if (e.NewItems != null)
             {
-                foreach (Item item in e.NewItems)
+                foreach (CartItem item in e.NewItems)
                     item.PropertyChanged += OnItemPropertyChanged;
             }
 
@@ -112,7 +95,7 @@ namespace HarryPotterPotions.ViewModels
 
         private void OnItemPropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
-            if (e.PropertyName == nameof(Item.Quantity))
+            if (e.PropertyName == nameof(CartItem.Quantity))
             {
                 CalculateTotalPriceShoppingCart();
                 OnPropertyChanged(nameof(TotalCartPrice));
@@ -133,9 +116,9 @@ namespace HarryPotterPotions.ViewModels
             _repository = repository;
             _sqlService = sqlService;
             HandleIngredientClickedAddCommand = new Command<Ingredient>(AddItemToShoppingCart);
-            ButtonDeleteItemFromShoppingCartCommand = new Command<Item>(RemoveItemFromShoppingCart);
+            ButtonDeleteItemFromShoppingCartCommand = new Command<CartItem>(RemoveItemFromShoppingCart);
 
-            //ButtonAddItemsToInventoryCommand = new Command<ObservableCollection<Item>>(AddItemsToInventory);
+            //ButtonAddCartItemsToInventoryCommand = new Command<ObservableCollection<CartItem>>(AddItemsToInventory);
 
             //ShoppingCart.CollectionChanged += (s, e) => OnPropertyChanged(nameof(TotalCartPrice));
 
@@ -146,11 +129,11 @@ namespace HarryPotterPotions.ViewModels
 
         public void AddItemToShoppingCart(Ingredient ingredient)
         {
-           _repository.AddItemToShoppingCart(ingredient);
+            _repository.AddItemToShoppingCart(ingredient);
         }
 
 
-        public void RemoveItemFromShoppingCart(Item item)
+        public void RemoveItemFromShoppingCart(CartItem item)
         {
             _repository.RemoveItemFromShoppingCart(item);
         }
@@ -161,7 +144,7 @@ namespace HarryPotterPotions.ViewModels
 
 
 
-        //public void AddItemsToInventory(ObservableCollection<Item> items)
+        //public void AddItemsToInventory(ObservableCollection<CartItem> items)
         //{
         //    foreach (var item in items)
         //    {

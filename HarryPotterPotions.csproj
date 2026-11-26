@@ -67,6 +67,8 @@
 
 	<ItemGroup>
 	  <Compile Remove="MainPage.xaml.cs" />
+	  <Compile Remove="Models\Cart.cs" />
+	  <Compile Remove="Models\Item.cs" />
 	  <Compile Remove="ViewModels\PreferencesViewModel.cs" />
 	  <Compile Remove="Views\InventoryView.xaml.cs" />
 	</ItemGroup>

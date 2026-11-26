@@ -28,61 +28,62 @@ namespace HarryPotterPotions.Services
 
                 //pass in database path
                 _connection = new SQLiteAsyncConnection(databasePath);
+                //_connection.Execute("PRAGMA foreign_keys = ON"); come back to this later
 
                 //asynchronous set up database with generic type function inside constructor
-                _connection.CreateTableAsync<Item>().Wait();
+                _connection.CreateTableAsync<CartItem>().Wait();
             }
         }
 
         //Set up functionality - CRUD/BREAD operations
-        public async Task<List<Item>> BrowseItemsAsync()
+        public async Task<List<CartItem>> BrowseItemsAsync()
         {
             await InitAsync();
             //query table
-            return await _connection.Table<Item>().ToListAsync();
+            return await _connection.Table<CartItem>().ToListAsync();
         }
 
-        public async Task<int> AddItemAsync(Item item)
+        public async Task<int> AddItemAsync(CartItem item)
         {
             await InitAsync();
             return await _connection.InsertAsync(item);
         }
 
-        public async Task<int> EditItemAsync(Item item)
+        public async Task<int> EditItemAsync(CartItem item)
         {
             await InitAsync();
             return await _connection.UpdateAsync(item);
         }
 
-        public async Task<int> DeleteItemAsync(Item item)
+        public async Task<int> DeleteItemAsync(CartItem item)
         {
             await InitAsync();
             return await _connection.DeleteAsync(item);
         }
 
-        public async Task<Item> ReadItemAsync(int id)
+        public async Task<CartItem> ReadItemAsync(int id)
         {
             await InitAsync();
-            return await _connection.FindAsync<Item>(id);
+            return await _connection.FindAsync<CartItem>(id);
         }
 
-        public async Task<Item> ReadItemByNameAsync(string name)
+        public async Task<CartItem> ReadItemByNameAsync(string name)
         {
             await InitAsync();
-            return await _connection.Table<Item>().Where(i => i.Ingredient.Name == name).FirstOrDefaultAsync();
+            return await _connection.Table<CartItem>().Where(i => i.IngredientName == name).FirstOrDefaultAsync();
         }
 
-        public async Task<Item> FindItemByNameAsync(string name)
+        public async Task<CartItem> FindItemByNameAsync(string name)
         {
             await InitAsync();
-            return await _connection.FindAsync<Item>(i => i.Ingredient.Name == name);
+            return await _connection.FindAsync<CartItem>(i => i.IngredientName == name);
         }
 
-        public async Task<List<Item>> FindItemByNameWildcardAsync(string name)
+        public async Task<List<CartItem>> FindItemByNameWildcardAsync(string name)
         {
             await InitAsync();
-            var items = await _connection.QueryAsync<Item>(
-    "SELECT * FROM Item WHERE Name LIKE ?",
+            var items = await _connection.QueryAsync<CartItem>(
+    "SELECT * FROM CartItem WHERE Name LIKE ?",
     $"%{name}%"
 );
             return items; // Return all matching items
@@ -92,11 +93,11 @@ namespace HarryPotterPotions.Services
         {
             await InitAsync();
 
-            var item = await _connection.Table<Item>().Where(i => i.Ingredient.Name == name).FirstOrDefaultAsync();
+            var item = await _connection.Table<CartItem>().Where(i => i.IngredientName == name).FirstOrDefaultAsync();
             if (item != null)
             {
                 int rowsAffected = await _connection.ExecuteAsync(
-                    "UPDATE Item SET Quantity = ? WHERE Name = ?",
+                    "UPDATE CartItem SET Quantity = ? WHERE Name = ?",
                     newQuantity,
                     name
                 );
@@ -108,11 +109,11 @@ namespace HarryPotterPotions.Services
         public async Task<int> UpdateItemQuantityByIdAsync(int id, int newQuantity)
         {
             await InitAsync();
-            var result = await _connection.FindAsync<Item>(id);
+            var result = await _connection.FindAsync<CartItem>(id);
             if (result != null)
             {
                 await _connection.ExecuteAsync(
-                    "UPDATE Item SET Quantity = ? WHERE Id = ?",
+                    "UPDATE CartItem SET Quantity = ? WHERE Id = ?",
                     newQuantity,
                     id
                 );

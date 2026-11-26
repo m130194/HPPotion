@@ -1,4 +1,5 @@
-﻿using HarryPotterPotions.Models;
+﻿
+using HarryPotterPotions.Models;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -12,6 +13,9 @@ namespace HarryPotterPotions.Services
 {
     public class Repository : INotifyPropertyChanged
     {
+        private readonly SQLService _sqlService;
+
+
         /// <summary>
         /// Gets the collection of saved potions that the user wants to make. This collection is used to generate the shopping list of ingredients needed for those potions.
         /// </summary>
@@ -20,7 +24,7 @@ namespace HarryPotterPotions.Services
         /// <summary>
         /// Collection of items saved to the user's inventory. This collection is used to determine which ingredients the user already has and which ingredients they need to purchase for their potions.
         /// </summary>
-        public ObservableCollection<Item> Inventory { get; } = new();
+        public ObservableCollection<CartItem> Inventory { get; } = new();
 
         /// <summary>
         /// "A list of all of the ingredients that my app knows about in a general form"
@@ -30,38 +34,27 @@ namespace HarryPotterPotions.Services
         /// <summary>
         /// A collection representing the user's shopping cart
         /// </summary>
-        public ObservableCollection<Item> ShoppingCart { get; } = new();
+        public ObservableCollection<CartItem> ShoppingCart { get; } = new();
 
         public int TotalCartPrice //this is the code in question
         {
             get
             {
                 int totalPrice = 0;
-                foreach (Item item in ShoppingCart)
+                foreach (CartItem item in ShoppingCart)
                 {
-                    totalPrice += item.ItemPrice;
+                    totalPrice += item.Price;
                 }
                 return totalPrice;
             }
         }
 
-        ////TODO: future implementation of a Cart class to manage the shopping cart and its total price
-        //private Cart _userCart;
-        //public Cart UserCart
-        //{
-        //    get => _userCart;
-        //    set
-        //    {
-        //        if (_userCart != value)
-        //        {
-        //            _userCart = value;
-        //            OnPropertyChanged();
-        //        }
-        //    }
-        //}
-
-        public Repository()
+        public Repository(SQLService SqlService)
         {
+
+            _sqlService = SqlService;
+
+
             // Initialize the Ingredients collection with some sample ingredients
             Ingredients = new List<Ingredient>()
             {
@@ -82,9 +75,6 @@ namespace HarryPotterPotions.Services
             ShoppingCart.CollectionChanged += (s, e) => OnPropertyChanged(nameof(TotalCartPrice)); //this is the code in question
 
 
-            //TODO: future implementation of a Cart class to manage the shopping cart and its total price
-            //Create Cart instance in constructor of Repository
-            //UserCart = new Cart(Ingredients);
         }
 
 
@@ -94,20 +84,32 @@ namespace HarryPotterPotions.Services
         public void AddItemToShoppingCart(Ingredient ingredient)
         {
 
-            Item item = ShoppingCart.FirstOrDefault(item => item.Ingredient == ingredient);
+            //Commented this out for now because want to test saving a new cartItem using the SaveCartItemAsync method
+            //CartItem cartItem = ShoppingCart.FirstOrDefault(cartItem => cartItem.IngredientName == ingredient.Name);
 
-            if (item is not null)
+            //if (cartItem is not null)
+            //{
+            //    cartItem.Quantity++;
+            //}
+            //else
             {
-                item.Quantity++;
-            }
-            else
-            {
-                Item newItem = new Item(ingredient, 1);
-                ShoppingCart.Add(newItem);
+                CartItem newCartItem = new CartItem(ingredient, 1);
+                ShoppingCart.Add(newCartItem);
+                SaveCartItemAsync(newCartItem);
             }
         }
 
-        public void RemoveItemFromShoppingCart(Item item)
+        public async Task SaveCartItemAsync(CartItem newCartItem)
+        {
+            int result = await _sqlService.AddItemAsync(newCartItem);
+            if (result != 1)
+            {
+                ShoppingCart.Remove(newCartItem);
+                //add some error handling here, maybe a message box to the user
+            }
+        }
+
+        public void RemoveItemFromShoppingCart(CartItem item)
         {
             ShoppingCart.Remove(item);
         }
@@ -123,7 +125,7 @@ namespace HarryPotterPotions.Services
 
 
         //Methods for Inventory
-        public void AddItemToInventory(Item newItem)
+        public void AddItemToInventory(CartItem newItem)
         {
             Inventory.Add(newItem);
         }
