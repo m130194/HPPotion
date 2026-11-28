@@ -142,6 +142,37 @@ namespace HarryPotterPotions.ViewModels
 
 
 
+        public async Task SaveCartItemAsync(CartItem newCartItem)
+        {
+            int result = await _sqlService.AddItemAsync(newCartItem);
+            if (result != 1)
+            {
+                ShoppingCart.Remove(newCartItem);
+                //add some error handling here, maybe a message box to the user
+            }
+        }
+
+
+
+
+        //public async Task UpdateItemQuantityAsync(CartItem item, int newQuantity)
+        //{
+        //    int itemId = item.Id;
+        //    newQuantity = item.Quantity; // Assuming you want to use the updated quantity from the item object
+        //    int result = await _sqlService.UpdateItemQuantityByIdAsync(itemId, newQuantity);
+        //    if (result == 0)
+        //        return;
+        //    if (result != 0)
+        //    {
+        //        item.Quantity = newQuantity;
+        //        OnPropertyChanged(nameof(ShoppingCart)); // Notify that the ShoppingCart collection has changed
+        //    }
+        //}
+
+
+
+
+
 
 
         //public void AddItemsToInventory(ObservableCollection<CartItem> items)

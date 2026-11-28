@@ -84,28 +84,20 @@ namespace HarryPotterPotions.Services
         public void AddItemToShoppingCart(Ingredient ingredient)
         {
 
-            //Commented this out for now because want to test saving a new cartItem using the SaveCartItemAsync method
-            //CartItem cartItem = ShoppingCart.FirstOrDefault(cartItem => cartItem.IngredientName == ingredient.Name);
+            CartItem cartItem = ShoppingCart.FirstOrDefault(cartItem => cartItem.IngredientName == ingredient.Name);
 
-            //if (cartItem is not null)
-            //{
-            //    cartItem.Quantity++;
-            //}
-            //else
+            if (cartItem is not null)
             {
-                CartItem newCartItem = new CartItem(ingredient, 1);
-                ShoppingCart.Add(newCartItem);
-                SaveCartItemAsync(newCartItem);
+                cartItem.Quantity++;
+                // add async method here to increase quantity?
+                //UpdateItemQuantityAsync(cartItem, cartItem.Quantity);
             }
-        }
-
-        public async Task SaveCartItemAsync(CartItem newCartItem)
-        {
-            int result = await _sqlService.AddItemAsync(newCartItem);
-            if (result != 1)
+            else
             {
-                ShoppingCart.Remove(newCartItem);
-                //add some error handling here, maybe a message box to the user
+                string ingredientName = ingredient.Name;
+                CartItem newCartItem = new CartItem(ingredientName, 1);
+                ShoppingCart.Add(newCartItem);
+                //SaveCartItemAsync(newCartItem);
             }
         }
 
@@ -115,6 +107,7 @@ namespace HarryPotterPotions.Services
         }
 
 
+        
 
         //Methods for SavedPotionsToMake
         public void AddPotionToSavedPotionsToMake(Potion newPotion)

@@ -16,7 +16,7 @@ namespace HarryPotterPotions.Models
         //[Unique]
         //public Ingredient Ingredient { get; set; }
 
-        public string IngredientName { get; }
+        public string IngredientName { get; set; }
 
         public int Price { get; set; }
         //{
@@ -54,12 +54,12 @@ namespace HarryPotterPotions.Models
 
         }
 
-        public CartItem(Ingredient ingredient, int quantity)
+        public CartItem(string ingredientName, int quantity)
         {
             //Ingredient = ingredient;
-            IngredientName = ingredient.Name;
+            IngredientName = ingredientName;
             Quantity = quantity;
-            Price = ingredient.IngredientPrice * quantity;
+            //Price = ingredient.IngredientPrice * quantity;
         }
 
 
