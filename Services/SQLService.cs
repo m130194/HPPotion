@@ -121,5 +121,34 @@ namespace HarryPotterPotions.Services
             return 0; // Return 0 if the item was not found
         }
 
+
+
+
+
+
+        public async Task InsertCartItemAsync(string ingredientName)
+        {
+            await InitAsync();
+            CartItem cartItem = await GetCartItemAsync(ingredientName);
+            if (cartItem is null)
+            {
+                // create new cart item then add it
+                await _connection.InsertAsync(new CartItem(ingredientName, 1));
+            }
+            else
+            {
+                // if row already exists
+                cartItem.Quantity++;
+                await _connection.UpdateAsync(cartItem);
+            }
+        }
+
+
+        public async Task<CartItem> GetCartItemAsync(string ingredientName)
+        {
+            return await _connection.Table<CartItem>().Where(item => item.IngredientName == ingredientName).FirstOrDefaultAsync();
+
+        }
+
     }
 }
