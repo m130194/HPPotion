@@ -6,10 +6,10 @@
              xmlns:model="clr-namespace:HarryPotterPotions.Models"
              x:DataType="viewmodel:ShopViewModel"
              x:Name="ThisShopPage"
-             Title="Online">
+             Title="Online Shop">
 
     <ScrollView>
-        <Grid RowDefinitions="50,*,100"
+        <Grid RowDefinitions="30,*"
             ColumnDefinitions="*">
             <Label Text="Ingredients Available to Buy" Grid.Column="0" Grid.Row="0"/>
             <CollectionView ItemsSource="{Binding Ingredients}" Grid.Column="0" Grid.Row="1">
@@ -20,15 +20,15 @@
                     <DataTemplate x:DataType="model:Ingredient">
 
                         <Grid RowDefinitions="50,*"
-                                ColumnDefinitions="*,50,100"
-                                RowSpacing="10"
-                                ColumnSpacing="10"
-                                Margin="10"
-                                Padding="10">
+                                ColumnDefinitions="*,100,150"
+                                RowSpacing="5"
+                                ColumnSpacing="5"
+                                Margin="5"
+                                Padding="5">
 
                             <Label Text="{Binding Name}" VerticalOptions="Center" Grid.Column="0" Grid.Row="1"/>
                             <Label Text="{Binding IngredientPrice, StringFormat='$ {0:F2}'}" Grid.Column="1" Grid.Row="1" />
-                            <Button Text="Add to Cart" Command="{Binding Source={x:Reference ThisShopPage}, Path=BindingContext.HandleIngredientClickedAddCommand}" CommandParameter="{Binding .}" Grid.Column="2" Grid.Row="1"/>
+                            <Button Text="Add to Cart" Command="{Binding Source={x:Reference ThisShopPage}, Path=BindingContext.HandleIngredientClickedAddCommand}" CommandParameter="{Binding .}" Grid.Column="2" Grid.Row="1" BackgroundColor="DarkGreen"/>
 
 
                         </Grid>

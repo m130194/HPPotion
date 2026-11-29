@@ -70,8 +70,10 @@
             <!--<SearchBar Text="{Binding SearchText, Mode=TwoWay}" />
             <Button Text="Search" Command="{Binding SearchCommand}" MaximumWidthRequest="200"/>
             <Button Text="See all ingredients" Command="{Binding ButtonRefreshCommand}" WidthRequest="300"/>-->
-
-            <CollectionView ItemsSource="{Binding ShoppingCart}" Header="Your Shopping Cart">
+            <Grid RowDefinitions="30,30,*,30"
+                  ColumnDefinitions="*"/>
+            <Label Text="Your Shopping Cart" Grid.Row="1" />
+            <CollectionView ItemsSource="{Binding ShoppingCart}" Grid.Row="2">
                 <CollectionView.EmptyView>
                     <Label Text="No items in shopping cart." />
                 </CollectionView.EmptyView>
@@ -79,10 +81,10 @@
                     <DataTemplate x:DataType="models:CartItem">
                         <Grid RowDefinitions="*"
 ColumnDefinitions="*,*,*,2*,*,*"
-RowSpacing="10"
+RowSpacing="5"
 ColumnSpacing="10"
-Margin="10"
-Padding="10">
+Margin="5"
+Padding="5">
 
 
                             <Button Text="Save" x:Name="SaveQuantityButton" Command="{Binding Source={x:Reference ThisCartPage}, Path=BindingContext.EditQuantityCommand}" CommandParameter="{Binding .}" Grid.Column="0" Grid.Row="0"/>
@@ -90,14 +92,33 @@ Padding="10">
                             <Label Text="{Binding Source={x:Reference QuantityStepper}, Path=Value}" Grid.Column="2" Grid.Row="0"/>
                             <!--<Entry Placeholder="{Binding Quantity}" Text="{Binding Source={x:Reference ThisCartPage}, Mode=TwoWay, Path=CommandParameter.Quantity}" Grid.Column="1" Grid.Row="0"/>-->
                             <Label Text="{Binding IngredientName}" Grid.Column="3" Grid.Row="0"/>
-                            <Label Text="{Binding Price}" Grid.Column="4" Grid.Row="0"/>
-                            <Button Text="Delete" Command="{Binding Source={x:Reference ThisCartPage}, Path=BindingContext.ButtonDeleteCommand}" CommandParameter="{Binding .}" Grid.Column="5" Grid.Row="0"/>
+                            <Label Text="{Binding Price, StringFormat='$ {0:F2}'}" Grid.Column="4" Grid.Row="0"/>
+                            <Button Text="🗑" Command="{Binding Source={x:Reference ThisCartPage}, Path=BindingContext.ButtonDeleteCommand}" CommandParameter="{Binding .}" Grid.Column="5" Grid.Row="0"/>
 
                         </Grid>
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
+                <CollectionView.Header>
+                    <Grid ColumnDefinitions="*,*,*,2*,*,50" Margin="0,8" HeightRequest="40" ColumnSpacing="8">
+                        <Label Text="Click" Grid.Column="0"  />
+                        <Label Text="Adjust" Grid.Column="1"  />
+                        <Label Text="Quantity" Grid.Column="2"  />
+                        <Label Text="Name" Grid.Column="3" />
+                        <Label Text="Price" Grid.Column="4" />
+                        
+                    </Grid>
+                </CollectionView.Header>
+                <CollectionView.FooterTemplate>
+                   
+                    <DataTemplate x:DataType="x:Int32">
+                        <Grid ColumnDefinitions="*,*,*,2*,*,*" Margin="0,8" HeightRequest="40" ColumnSpacing="8">
+                            <Label Text="{Binding Source={x:Reference ThisCartPage}, Path=BindingContext.TotalCartPrice, StringFormat='Cart total $ {0:F2}'}" Grid.Column="3" Grid.ColumnSpan="2"/>
+                        </Grid>
+                    </DataTemplate>
+
+                </CollectionView.FooterTemplate>
             </CollectionView>
-            <Label Text="{Binding Source={x:Reference ThisCartPage}, Path=BindingContext.TotalCartPrice, StringFormat='$ {0:F2}'}" Grid.Column="1" Grid.Row="3"/>
+            <!--<Label Text="{Binding Source={x:Reference ThisCartPage}, Path=BindingContext.TotalCartPrice, StringFormat='Cart total $ {0:F2}'}" Grid.Column="4" Grid.Row="3"/>-->
         </StackLayout>
     </ScrollView>
 </ContentPage>

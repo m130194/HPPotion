@@ -15,8 +15,8 @@
 
             <!-- Slider bound to the same FontSize property -->
             <Slider Minimum="10"
-                Maximum="30"
-                    WidthRequest="400"
+                Maximum="20"
+                    WidthRequest="300"
                 Value="{Binding GlobalFontSize, Mode=TwoWay}"/>
 
             <!-- Display the current font size value -->
