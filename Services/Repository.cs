@@ -95,7 +95,8 @@ namespace HarryPotterPotions.Services
             else
             {
                 string ingredientName = ingredient.Name;
-                CartItem newCartItem = new CartItem(ingredientName, 1);
+                int ingredientPrice = ingredient.IngredientPrice;
+                CartItem newCartItem = new CartItem(ingredientName, 1, ingredientPrice);
                 ShoppingCart.Add(newCartItem);
                 //SaveCartItemAsync(newCartItem);
             }

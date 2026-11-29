@@ -127,9 +127,9 @@ namespace HarryPotterPotions.ViewModels
 
         
 
-        public void AddItemToShoppingCart(Ingredient ingredient)
+        public async void AddItemToShoppingCart(Ingredient ingredient)
         {
-            _sqlService.InsertCartItemAsync(ingredient.Name);
+            await _sqlService.InsertCartItemAsync(ingredient.Name, ingredient.IngredientPrice);
             _repository.AddItemToShoppingCart(ingredient);
         }
 

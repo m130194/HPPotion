@@ -13,16 +13,14 @@ namespace HarryPotterPotions.Models
         [PrimaryKey, AutoIncrement]
         public int Id { get; set; }
 
-        //[Unique]
-        //public Ingredient Ingredient { get; set; }
-
         public string IngredientName { get; set; }
 
-        public int Price { get; set; }
-        //{
-        //    get => Ingredient.IngredientPrice * Quantity;
+        public int IngredientPrice { get; set; }
 
-        //}
+        public int Price
+        {
+            get => IngredientPrice * Quantity;
+        }
 
         public bool PurchasedOrderStatus { get; set; } = false;
 
@@ -54,12 +52,11 @@ namespace HarryPotterPotions.Models
 
         }
 
-        public CartItem(string ingredientName, int quantity)
+        public CartItem(string ingredientName, int quantity, int ingredientPrice)
         {
-            //Ingredient = ingredient;
             IngredientName = ingredientName;
             Quantity = quantity;
-            //Price = ingredient.IngredientPrice * quantity;
+            IngredientPrice = ingredientPrice;
         }
 
 

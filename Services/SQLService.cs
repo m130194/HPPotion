@@ -123,17 +123,17 @@ namespace HarryPotterPotions.Services
 
 
 
+        //new methods
 
 
-
-        public async Task InsertCartItemAsync(string ingredientName)
+        public async Task InsertCartItemAsync(string ingredientName, int ingredientPrice)
         {
             await InitAsync();
             CartItem cartItem = await GetCartItemAsync(ingredientName);
             if (cartItem is null)
             {
                 // create new cart item then add it
-                await _connection.InsertAsync(new CartItem(ingredientName, 1));
+                await _connection.InsertAsync(new CartItem(ingredientName, 1, ingredientPrice));
             }
             else
             {
