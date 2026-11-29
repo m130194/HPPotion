@@ -17,7 +17,7 @@ namespace HarryPotterPotions.Services
 
 
         /// <summary>
-        /// Gets the collection of saved potions that the user wants to make. This collection is used to generate the shopping list of ingredients needed for those potions.
+        /// Gets the collection of saved potions that the user wants to make. This collection is used to generate the list of ingredients needed for those potions.
         /// </summary>
         public ObservableCollection<Potion> SavedPotionsToMake { get; } = new();
 
@@ -36,7 +36,10 @@ namespace HarryPotterPotions.Services
         /// </summary>
         public ObservableCollection<CartItem> ShoppingCart { get; } = new();
 
-        public int TotalCartPrice //this is the code in question
+        /// <summary>
+        /// Sum of all individual item prices in collection ShoppingCart
+        /// </summary>
+        public int TotalCartPrice
         {
             get
             {

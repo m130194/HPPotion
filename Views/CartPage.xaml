@@ -3,11 +3,11 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:models="clr-namespace:HarryPotterPotions.Models"
              xmlns:viewmodel="clr-namespace:HarryPotterPotions.ViewModels"
-             x:DataType="viewmodel:InventoryViewModel"
+             x:DataType="viewmodel:CartViewModel"
              
-             x:Class="HarryPotterPotions.Views.IngredientInventoryPage"
-             x:Name="ThisIngredientInventory"
-             Title="Ingredient Inventory">
+             x:Class="HarryPotterPotions.Views.CartPage"
+             x:Name="ThisCartPage"
+             Title="Your Cart">
     <ContentPage.Resources>
         <ResourceDictionary>
             <Style TargetType="StackLayout" x:Name="MyStackLayoutStyle">
@@ -73,7 +73,7 @@
 
             <CollectionView ItemsSource="{Binding ShoppingCart}">
                 <CollectionView.EmptyView>
-                    <Label Text="No such ingredient found." />
+                    <Label Text="No items in shopping cart." />
                 </CollectionView.EmptyView>
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="models:CartItem">
@@ -85,19 +85,19 @@ Margin="10"
 Padding="10">
 
 
-                            <Button Text="Save" x:Name="SaveQuantityButton" Command="{Binding Source={x:Reference ThisIngredientInventory}, Path=BindingContext.EditQuantityCommand}" CommandParameter="{Binding .}" Grid.Column="0" Grid.Row="0"/>
+                            <Button Text="Save" x:Name="SaveQuantityButton" Command="{Binding Source={x:Reference ThisCartPage}, Path=BindingContext.EditQuantityCommand}" CommandParameter="{Binding .}" Grid.Column="0" Grid.Row="0"/>
                             <Stepper Value="{Binding Quantity, Mode=TwoWay}" Increment="1" Minimum="0" x:Name="QuantityStepper" Grid.Column="1" Grid.Row="0"/>
                             <Label Text="{Binding Source={x:Reference QuantityStepper}, Path=Value}" Grid.Column="2" Grid.Row="0"/>
-                            <!--<Entry Placeholder="{Binding Quantity}" Text="{Binding Source={x:Reference ThisIngredientInventory}, Mode=TwoWay, Path=CommandParameter.Quantity}" Grid.Column="1" Grid.Row="0"/>-->
+                            <!--<Entry Placeholder="{Binding Quantity}" Text="{Binding Source={x:Reference ThisCartPage}, Mode=TwoWay, Path=CommandParameter.Quantity}" Grid.Column="1" Grid.Row="0"/>-->
                             <Label Text="{Binding IngredientName}" Grid.Column="3" Grid.Row="0"/>
                             <Label Text="{Binding Price}" Grid.Column="4" Grid.Row="0"/>
-                            <Button Text="Delete" Command="{Binding Source={x:Reference ThisIngredientInventory}, Path=BindingContext.ButtonDeleteCommand}" CommandParameter="{Binding .}" Grid.Column="5" Grid.Row="0"/>
+                            <Button Text="Delete" Command="{Binding Source={x:Reference ThisCartPage}, Path=BindingContext.ButtonDeleteCommand}" CommandParameter="{Binding .}" Grid.Column="5" Grid.Row="0"/>
 
                         </Grid>
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
             </CollectionView>
-
+            <Label Text="{Binding Source={x:Reference ThisCartPage}, Path=BindingContext.TotalCartPrice, StringFormat='$ {0:F2}'}" Grid.Column="1" Grid.Row="3"/>
         </StackLayout>
     </ScrollView>
 </ContentPage>

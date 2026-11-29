@@ -92,9 +92,5 @@ namespace HarryPotterPotions.ViewModels
             }
         }
 
-
-        //Binding code ItemsSource="{Binding Source={x:Reference MainPage}, Path=BindingContext.PotionSearchResults}   
-        //SelectionMode="Single" SelectedItem="{Binding _selectedPotion}"
-
     }
 }

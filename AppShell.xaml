@@ -17,16 +17,16 @@
                 ContentTemplate="{DataTemplate views:MainPage}"
                 Route="OnePage" />
         </Tab>
-        <Tab Title="Shopping List">
+        <Tab Title="Online Shop">
             <ShellContent
                 Title="Two"
                 ContentTemplate="{DataTemplate views:ShoppingListPage}"
                 Route="ShoppingListPage" />
         </Tab>
-        <Tab Title="Inventory">
+        <Tab Title="Cart">
             <ShellContent
                 Title="Three"
-                ContentTemplate="{DataTemplate views:IngredientInventoryPage}"
+                ContentTemplate="{DataTemplate views:CartPage}"
                 Route="ThreePage" />
         </Tab>
         <Tab Title="Preferences">

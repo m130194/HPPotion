@@ -27,20 +27,22 @@ namespace HarryPotterPotions.ViewModels
 
         public ObservableCollection<CartItem> ShoppingCart => _repository.ShoppingCart;
 
-        private int _totalCartPrice;
 
-        public int TotalCartPrice
-        {
-            get => _totalCartPrice;
-            set
-            {
-                if (_totalCartPrice != value)
-                {
-                    _totalCartPrice = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+
+        //private int _totalCartPrice;
+
+        //public int TotalCartPrice
+        //{
+        //    get => _totalCartPrice;
+        //    set
+        //    {
+        //        if (_totalCartPrice != value)
+        //        {
+        //            _totalCartPrice = value;
+        //            OnPropertyChanged();
+        //        }
+        //    }
+        //}
 
 
 
@@ -53,54 +55,45 @@ namespace HarryPotterPotions.ViewModels
 
 
 
+        //private void CalculateTotalPriceShoppingCart()
+        //{
+        //    // add the code here which calculates the shopping cart total price
+        //    int totalPrice = 0;
+        //    foreach (CartItem item in ShoppingCart)
+        //    {
+        //        totalPrice += item.Price;
+        //    }
+        //    TotalCartPrice = totalPrice;
+        //}
+
+
         //private void OnShoppingCartChanged(object? sender, NotifyCollectionChangedEventArgs e)
         //{
         //    // This method runs whenever items are added, removed, moved, or cleared
         //    CalculateTotalPriceShoppingCart();
+        //    if (e.OldItems != null)
+        //    {
+        //        foreach (CartItem item in e.OldItems)
+        //            item.PropertyChanged -= OnItemPropertyChanged;
+        //    }
+
+        //    if (e.NewItems != null)
+        //    {
+        //        foreach (CartItem item in e.NewItems)
+        //            item.PropertyChanged += OnItemPropertyChanged;
+        //    }
+
+        //    OnPropertyChanged(nameof(TotalCartPrice));
         //}
 
-
-
-
-        private void CalculateTotalPriceShoppingCart()
-        {
-            // add the code here which calculates the shopping cart total price
-            int totalPrice = 0;
-            foreach (CartItem item in ShoppingCart)
-            {
-                totalPrice += item.Price;
-            }
-            TotalCartPrice = totalPrice;
-        }
-
-
-        private void OnShoppingCartChanged(object? sender, NotifyCollectionChangedEventArgs e)
-        {
-            // This method runs whenever items are added, removed, moved, or cleared
-            CalculateTotalPriceShoppingCart();
-            if (e.OldItems != null)
-            {
-                foreach (CartItem item in e.OldItems)
-                    item.PropertyChanged -= OnItemPropertyChanged;
-            }
-
-            if (e.NewItems != null)
-            {
-                foreach (CartItem item in e.NewItems)
-                    item.PropertyChanged += OnItemPropertyChanged;
-            }
-
-            OnPropertyChanged(nameof(TotalCartPrice));
-        }
-
-        private void OnItemPropertyChanged(object? sender, PropertyChangedEventArgs e)
-        {
-            if (e.PropertyName == nameof(CartItem.Quantity))
-            {
-                CalculateTotalPriceShoppingCart();
-                OnPropertyChanged(nameof(TotalCartPrice));
-            }
-        }
+        //private void OnItemPropertyChanged(object? sender, PropertyChangedEventArgs e)
+        //{
+        //    if (e.PropertyName == nameof(CartItem.Quantity))
+        //    {
+        //        CalculateTotalPriceShoppingCart();
+        //        OnPropertyChanged(nameof(TotalCartPrice));
+        //    }
+        //}
 
 
 
@@ -120,9 +113,9 @@ namespace HarryPotterPotions.ViewModels
 
             //ButtonAddCartItemsToInventoryCommand = new Command<ObservableCollection<CartItem>>(AddItemsToInventory);
 
-            //ShoppingCart.CollectionChanged += (s, e) => OnPropertyChanged(nameof(TotalCartPrice));
+            
 
-            ShoppingCart.CollectionChanged += OnShoppingCartChanged;
+            //ShoppingCart.CollectionChanged += OnShoppingCartChanged;
         }
 
         

@@ -3,6 +3,7 @@ using HarryPotterPotions.Services;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -12,36 +13,55 @@ using System.Windows.Input;
 namespace HarryPotterPotions.ViewModels
 {
     
-    public class InventoryViewModel : INotifyPropertyChanged
+    public class CartViewModel : INotifyPropertyChanged
     {
         
 
         private readonly SQLService _sqlService;
         private readonly Repository _repository;
         public ObservableCollection<CartItem> ShoppingCart => _repository.ShoppingCart;
+
         public Command ButtonRefreshCommand { get; private set; }
         public Command ButtonSaveCommand { get; private set; }
         public Command ButtonDeleteCommand { get; private set; }
         public Command SearchCommand { get; private set; }
         public Command EditQuantityCommand { get; private set; }
 
-        private string _searchText;
-        public string SearchText
+
+        private int _totalCartPrice;
+
+        public int TotalCartPrice
         {
-            get => _searchText;
+            get => _totalCartPrice;
             set
             {
-                _searchText = value;
-                OnPropertyChanged(nameof(SearchText));
-                SearchItemByNameAsync();
-                // Trigger the search command whenever the search text changes
-                //_sqlService.FindItemByNameWildcardAsync(_searchText);
+                if (_totalCartPrice != value)
+                {
+                    _totalCartPrice = value;
+                    OnPropertyChanged();
+                }
             }
         }
 
 
 
-        public InventoryViewModel(SQLService SqlService, Repository repository)
+        //private string _searchText;
+        //public string SearchText
+        //{
+        //    get => _searchText;
+        //    set
+        //    {
+        //        _searchText = value;
+        //        OnPropertyChanged(nameof(SearchText));
+        //        SearchItemByNameAsync();
+        //        // Trigger the search command whenever the search text changes
+        //        //_sqlService.FindItemByNameWildcardAsync(_searchText);
+        //    }
+        //}
+
+
+
+        public CartViewModel(SQLService SqlService, Repository repository)
         {
             
             _sqlService = SqlService;
@@ -53,11 +73,14 @@ namespace HarryPotterPotions.ViewModels
             ////initialize the command property in the constructor
             ButtonRefreshCommand = new Command(async () => await SeeItemsAsync());
             ////ButtonRefreshCommand.CanExecute
-            SearchCommand = new Command(async () => await SearchItemByNameAsync());
+            //SearchCommand = new Command(async () => await SearchItemByNameAsync());
             EditQuantityCommand = new Command<CartItem>(async (item) => await UpdateItemQuantityAsync(item, item.Quantity));
             ButtonSaveCommand = new Command<CartItem>(async (newItem) => await SaveItemAsync(newItem));
 
             ButtonDeleteCommand = new Command<CartItem>(async (item) => await RemoveItemAsync(item));
+
+
+            ShoppingCart.CollectionChanged += OnShoppingCartChanged;
         }
 
         public async Task SeeItemsAsync()
@@ -71,18 +94,18 @@ namespace HarryPotterPotions.ViewModels
             }
         }
 
-        public async Task SearchItemByNameAsync()
-        {
-            ShoppingCart.Clear();
-            var items = await _sqlService.FindItemByNameWildcardAsync(SearchText);
-            if (items != null)
-            {
-                foreach (var item in items)
-                {
-                    ShoppingCart.Add(item);
-                }
-            }
-        }
+        //public async Task SearchItemByNameAsync()
+        //{
+        //    ShoppingCart.Clear();
+        //    var items = await _sqlService.FindItemByNameWildcardAsync(SearchText);
+        //    if (items != null)
+        //    {
+        //        foreach (var item in items)
+        //        {
+        //            ShoppingCart.Add(item);
+        //        }
+        //    }
+        //}
 
 
 
@@ -126,6 +149,54 @@ namespace HarryPotterPotions.ViewModels
             }
             SeeItemsAsync(); // Refresh the inventory to reflect the updated quantity
         }
+
+
+
+
+
+        private void CalculateTotalPriceShoppingCart()
+        {
+            // add the code here which calculates the shopping cart total price
+            int totalPrice = 0;
+            foreach (CartItem item in ShoppingCart)
+            {
+                totalPrice += item.Price;
+            }
+            TotalCartPrice = totalPrice;
+        }
+
+
+        private void OnShoppingCartChanged(object? sender, NotifyCollectionChangedEventArgs e)
+        {
+            // This method runs whenever items are added, removed, moved, or cleared
+            CalculateTotalPriceShoppingCart();
+            if (e.OldItems != null)
+            {
+                foreach (CartItem item in e.OldItems)
+                    item.PropertyChanged -= OnItemPropertyChanged;
+            }
+
+            if (e.NewItems != null)
+            {
+                foreach (CartItem item in e.NewItems)
+                    item.PropertyChanged += OnItemPropertyChanged;
+            }
+
+            OnPropertyChanged(nameof(TotalCartPrice));
+        }
+
+        private void OnItemPropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(CartItem.Quantity))
+            {
+                CalculateTotalPriceShoppingCart();
+                OnPropertyChanged(nameof(TotalCartPrice));
+            }
+        }
+
+
+
+
 
 
         public event PropertyChangedEventHandler? PropertyChanged;
