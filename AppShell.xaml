@@ -13,27 +13,27 @@
     <TabBar>
         <Tab Title="Search Potions">
             <ShellContent
-                Title="One"
+                Title="Search"
                 ContentTemplate="{DataTemplate views:MainPage}"
-                Route="OnePage" />
+                Route="MainPage" />
         </Tab>
         <Tab Title="Online Shop">
             <ShellContent
-                Title="Two"
-                ContentTemplate="{DataTemplate views:ShoppingListPage}"
-                Route="ShoppingListPage" />
+                Title="Shop"
+                ContentTemplate="{DataTemplate views:ShopPage}"
+                Route="ShopPage" />
         </Tab>
         <Tab Title="Cart">
             <ShellContent
-                Title="Three"
+                Title="Cart"
                 ContentTemplate="{DataTemplate views:CartPage}"
-                Route="ThreePage" />
+                Route="CartPage" />
         </Tab>
         <Tab Title="Preferences">
             <ShellContent
-                Title="Four"
+                Title="Preferences"
                 ContentTemplate="{DataTemplate views:PreferencesPage}"
-                Route="FourPage" />
+                Route="PreferencePage" />
         </Tab>
     </TabBar>
 

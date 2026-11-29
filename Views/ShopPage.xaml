@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="HarryPotterPotions.Views.ShoppingListPage"
+             x:Class="HarryPotterPotions.Views.ShopPage"
              xmlns:viewmodel="clr-namespace:HarryPotterPotions.ViewModels"
              xmlns:model="clr-namespace:HarryPotterPotions.Models"
-             x:DataType="viewmodel:ShoppingViewModel"
-             x:Name="ThisShoppingListPage"
-             Title="Shopping List">
+             x:DataType="viewmodel:ShopViewModel"
+             x:Name="ThisShopPage"
+             Title="Online">
 
     <ScrollView>
         <Grid RowDefinitions="50,*,100"
@@ -28,7 +28,7 @@
 
                             <Label Text="{Binding Name}" VerticalOptions="Center" Grid.Column="0" Grid.Row="1"/>
                             <Label Text="{Binding IngredientPrice, StringFormat='$ {0:F2}'}" Grid.Column="1" Grid.Row="1" />
-                            <Button Text="Add to Cart" Command="{Binding Source={x:Reference ThisShoppingListPage}, Path=BindingContext.HandleIngredientClickedAddCommand}" CommandParameter="{Binding .}" Grid.Column="2" Grid.Row="1"/>
+                            <Button Text="Add to Cart" Command="{Binding Source={x:Reference ThisShopPage}, Path=BindingContext.HandleIngredientClickedAddCommand}" CommandParameter="{Binding .}" Grid.Column="2" Grid.Row="1"/>
 
 
                         </Grid>
@@ -40,7 +40,6 @@
                 </CollectionView.ItemTemplate>
             </CollectionView>
 
-            <Label Text="{Binding Source={x:Reference ThisShoppingListPage}, Path=BindingContext.TotalCartPrice, StringFormat='$ {0:F2}'}" Grid.Column="0" Grid.Row="3"/>
         </Grid>
     </ScrollView>
 </ContentPage>

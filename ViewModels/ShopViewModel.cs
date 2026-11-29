@@ -16,7 +16,7 @@ namespace HarryPotterPotions.ViewModels
 {
 
 
-    public class ShoppingViewModel : INotifyPropertyChanged
+    public class ShopViewModel : INotifyPropertyChanged
     {
 
         private readonly SQLService _sqlService;
@@ -104,7 +104,7 @@ namespace HarryPotterPotions.ViewModels
 
 
 
-        public ShoppingViewModel(SQLService sqlService, Repository repository)
+        public ShopViewModel(SQLService sqlService, Repository repository)
         {
             _repository = repository;
             _sqlService = sqlService;

@@ -4,10 +4,10 @@ using HarryPotterPotions.ViewModels;
 
 namespace HarryPotterPotions.Views;
 
-public partial class ShoppingListPage : ContentPage
+public partial class ShopPage : ContentPage
 {
     
-    public ShoppingListPage(ShoppingViewModel vm)
+    public ShopPage(ShopViewModel vm)
     {
         InitializeComponent();
         BindingContext = vm;

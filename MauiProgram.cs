@@ -44,7 +44,7 @@ namespace HarryPotterPotions
             builder.Services.AddSingleton<APIService>();
             builder.Services.AddSingleton<PreferencesService>();
             builder.Services.AddTransient<PotionsViewModel>();
-            builder.Services.AddTransient<ShoppingViewModel>();
+            builder.Services.AddTransient<ShopViewModel>();
             builder.Services.AddTransient<CartViewModel>();
 
             builder.Services.AddSingleton<AppViewModel>();

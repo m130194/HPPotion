@@ -40,7 +40,7 @@ namespace HarryPotterPotions.Services
 
             //return potions.ConvertAll<Potion>(x => x);
             
-            JsonNode forecastNode = JsonNode.Parse(contentString);
+            JsonNode rootNode = JsonNode.Parse(contentString);
 
             var options = new JsonSerializerOptions
             {
@@ -48,7 +48,7 @@ namespace HarryPotterPotions.Services
                 WriteIndented = true
             };
 
-            JsonNode data = forecastNode!["data"];
+            JsonNode data = rootNode!["data"];
 
             JsonArray potionsData = data.AsArray();
 

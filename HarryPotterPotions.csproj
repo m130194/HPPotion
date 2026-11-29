@@ -92,8 +92,8 @@
 	  <Compile Update="Views\MainPage.xaml.cs">
 	    <DependentUpon>MainPage.xaml</DependentUpon>
 	  </Compile>
-	  <Compile Update="Views\ShoppingPage.xaml.cs">
-	    <DependentUpon>ShoppingPage.xaml</DependentUpon>
+	  <Compile Update="Views\ShopPage.xaml.cs">
+	    <DependentUpon>ShopPage.xaml</DependentUpon>
 	  </Compile>
 	</ItemGroup>
 
@@ -107,7 +107,7 @@
 	  <MauiXaml Update="Views\PreferencesPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="Views\ShoppingPage.xaml">
+	  <MauiXaml Update="Views\ShopPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	</ItemGroup>

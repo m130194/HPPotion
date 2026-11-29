@@ -67,11 +67,11 @@
             <!--Style="{StaticResource MyStackLayoutStyle}"-->
 
 
-            <SearchBar Text="{Binding SearchText, Mode=TwoWay}" />
+            <!--<SearchBar Text="{Binding SearchText, Mode=TwoWay}" />
             <Button Text="Search" Command="{Binding SearchCommand}" MaximumWidthRequest="200"/>
-            <Button Text="See all ingredients" Command="{Binding ButtonRefreshCommand}" WidthRequest="300"/>
+            <Button Text="See all ingredients" Command="{Binding ButtonRefreshCommand}" WidthRequest="300"/>-->
 
-            <CollectionView ItemsSource="{Binding ShoppingCart}">
+            <CollectionView ItemsSource="{Binding ShoppingCart}" Header="Your Shopping Cart">
                 <CollectionView.EmptyView>
                     <Label Text="No items in shopping cart." />
                 </CollectionView.EmptyView>
