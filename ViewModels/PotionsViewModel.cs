@@ -38,6 +38,8 @@ namespace HarryPotterPotions.ViewModels
         //private Potion _selectedPotion;
 
         private readonly APIService _apiService;
+
+        private readonly SQLService _sqlService;
         private readonly Repository _repository;
 
         public ObservableCollection<Potion> SavedPotionsToMake =>
@@ -49,15 +51,16 @@ namespace HarryPotterPotions.ViewModels
 
         public Command<Potion> SetSelectedPotionCommand { get; private set; }
 
-        public PotionsViewModel(APIService apiService, Repository repository)
+        public PotionsViewModel(APIService apiService, SQLService sqlService, Repository repository)
         {
             _apiService = apiService;
+            _sqlService = sqlService;
             _repository = repository;
             ButtonSearchCommand = new Command(async () => await SearchPotionsAsync());
             TapAddPotionCommand = new Command<Potion>((selectedPotion) => AddPotion(selectedPotion));
             DeletePotionCommand = new Command<Potion>((selectedPotion) => DeletePotion(selectedPotion));
             //SetSelectedPotionCommand = new Command<Potion>((selectedPotion) => SetSelectedPotion(selectedPotion));
-
+            SeePotionsAsync();
         }
 
         public async Task SearchPotionsAsync()
@@ -81,6 +84,7 @@ namespace HarryPotterPotions.ViewModels
             {
                 //_repository.AddPotionToSavedPotionsToMake(_selectedPotion);
                 SavedPotionsToMake.Add(selectedPotion);
+                _sqlService.AddPotionAsync(selectedPotion);
             }
         }
 
@@ -92,5 +96,14 @@ namespace HarryPotterPotions.ViewModels
             }
         }
 
+        public async Task SeePotionsAsync()
+        {
+            //SavedPotionsToMake.Clear();
+            var potions = await _sqlService.BrowsePotionsAsync();
+            foreach (var potion in potions)
+            {
+                SavedPotionsToMake.Add(potion);
+            }
+        }
     }
 }

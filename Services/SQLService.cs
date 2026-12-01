@@ -28,10 +28,10 @@ namespace HarryPotterPotions.Services
 
                 //pass in database path
                 _connection = new SQLiteAsyncConnection(databasePath);
-                //_connection.Execute("PRAGMA foreign_keys = ON"); come back to this later
 
                 //asynchronous set up database with generic type function inside constructor
                 _connection.CreateTableAsync<CartItem>().Wait();
+                _connection.CreateTableAsync<Potion>().Wait();
             }
         }
 
@@ -43,10 +43,22 @@ namespace HarryPotterPotions.Services
             return await _connection.Table<CartItem>().ToListAsync();
         }
 
+        public async Task<List<Potion>> BrowsePotionsAsync()
+        {
+            await InitAsync();
+            return await _connection.Table<Potion>().ToListAsync();
+        }
+
         public async Task<int> AddItemAsync(CartItem item)
         {
             await InitAsync();
             return await _connection.InsertAsync(item);
+        }
+
+        public async Task<int> AddPotionAsync(Potion potion)
+        {
+            await InitAsync();
+            return await _connection.InsertAsync(potion);
         }
 
         public async Task<int> EditItemAsync(CartItem item)

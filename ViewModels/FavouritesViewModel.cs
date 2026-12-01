@@ -19,39 +19,52 @@ namespace HarryPotterPotions.ViewModels
 
         private Potion _selectedPotion;
 
-        public Potion SelectedPotion
-        {
-            get => _selectedPotion;
-            set
+        //public Potion SelectedPotion
+        //{
+        //    get => _selectedPotion;
+        //    set
 
-            {
-                _selectedPotion = value;
-                OnPropertyChanged();
-            }
+        //    {
+        //        _selectedPotion = value;
+        //        OnPropertyChanged();
+        //        //OnPropertyChanged(nameof(ViewPotionIngredients));
+        //    }
 
-        }
+        //}
 
         private readonly Repository _repository;
 
+        private readonly SQLService _sqlService;
+
         public ObservableCollection<Potion> SavedPotionsToMake =>
             _repository.SavedPotionsToMake;
+
+        public ObservableCollection<Potion> ViewPotionIngredients;
 
         public Command ButtonSearchCommand { get; private set; }
         public Command TapViewPotionCommand { get; private set; }
         public Command DeletePotionCommand { get; private set; }
 
-        public Command<Potion> SetSelectedPotionCommand { get; private set; }
 
-        public FavouritesViewModel(Repository repository)
+        public FavouritesViewModel(SQLService sqlService, Repository repository)
         {
 
+            _sqlService = sqlService;
             _repository = repository;
-            TapViewPotionCommand = new Command<Potion>((selectedPotion) => ViewPotion(selectedPotion));
+            TapViewPotionCommand = new Command<Potion>((selectedPotion) => SetSelectedPotion(selectedPotion));
             DeletePotionCommand = new Command<Potion>((selectedPotion) => DeletePotion(selectedPotion));
-            SetSelectedPotionCommand = new Command<Potion>((selectedPotion) => SetSelectedPotion(selectedPotion));
-
+            SeePotionsAsync();
         }
 
+        public async Task SeePotionsAsync()
+        {
+            //SavedPotionsToMake.Clear();
+            var potions = await _sqlService.BrowsePotionsAsync();
+            foreach (var potion in potions)
+            {
+                SavedPotionsToMake.Add(potion);
+            }
+        }
 
         public void SetSelectedPotion(Potion selectedPotion)
         {
@@ -62,7 +75,7 @@ namespace HarryPotterPotions.ViewModels
         {
             if (selectedPotion != null)
             {
-                
+                ViewPotionIngredients.Add(selectedPotion);
             }
         }
 

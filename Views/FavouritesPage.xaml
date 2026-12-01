@@ -8,7 +8,7 @@
              x:Name="ThisFavouritesPage"
              Title="FavouritesPage">
     <VerticalStackLayout>
-        <Grid RowDefinitions="50,*" ColumnDefinitions="*">
+        <Grid RowDefinitions="50,*,50,*,*" ColumnDefinitions="*">
             <Label Text="Potions To Make:" Grid.Row="0" Grid.Column="0"/>
             <CollectionView ItemsSource="{Binding SavedPotionsToMake}" Grid.Row="1" Grid.Column="0">
                 <CollectionView.EmptyView>
@@ -21,14 +21,45 @@
                   ColumnDefinitions="4*,*"
                   RowSpacing="10"
                   ColumnSpacing="10">
-                            <Label Text="{Binding Name}" Grid.Row="0" Grid.Column="0"/>
-                            <Label Text="{Binding Ingredients}" Grid.Row="1" />
+                            <Label Text="{Binding Name}" Grid.Row="0" Grid.Column="0">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding Source={x:Reference ThisFavouritesPage}, Path=BindingContext.TapViewPotionCommand}"
+                          CommandParameter="{Binding .}"
+      NumberOfTapsRequired="1" />
+                                </Label.GestureRecognizers>
+                            </Label>
                             <Button Text="Delete" Command="{Binding Source={x:Reference ThisFavouritesPage}, Path=BindingContext.DeletePotionCommand}" CommandParameter="{Binding .}" BackgroundColor="Red" Grid.Row="0" Grid.Column="1" />
                         </Grid>
-
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
             </CollectionView>
+
+
+            <Label Text="Ingredients:" Grid.Row="2" Grid.Column="0"/>
+            <Border Stroke="#C49B33"
+       StrokeThickness="2"
+       Padding="10"
+       BackgroundColor="Transparent">
+
+                <!-- Optional: Add rounded corners -->
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="10" />
+                </Border.StrokeShape>
+                <CollectionView ItemsSource="{Binding SavedPotionsToMake}" Grid.Row="4" Grid.Column="0">
+                    <CollectionView.EmptyView>
+                        <Label Text="No selected potion." />
+                    </CollectionView.EmptyView>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="model:Potion">
+
+
+                            <Label Text="{Binding Ingredients}" />
+
+
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Border>
         </Grid>
     </VerticalStackLayout>
 </ContentPage>
