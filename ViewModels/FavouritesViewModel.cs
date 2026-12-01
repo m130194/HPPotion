@@ -12,75 +12,57 @@ using System.Windows.Input;
 
 namespace HarryPotterPotions.ViewModels
 {
-    public class PotionsViewModel : INotifyPropertyChanged
+    public class FavouritesViewModel : INotifyPropertyChanged
 
     {
-        public event PropertyChangedEventHandler? PropertyChanged;
-        void OnPropertyChanged(string searchParam)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(searchParam));
-        }
 
-        private string _searchParam;
 
-        public string SearchParam
+        private Potion _selectedPotion;
+
+        public Potion SelectedPotion
         {
-            get => _searchParam;
+            get => _selectedPotion;
             set
 
-                {
-                    _searchParam = value;
-                    OnPropertyChanged(nameof(SearchParam));
-                }
-            
+            {
+                _selectedPotion = value;
+                OnPropertyChanged();
+            }
+
         }
 
-        //private Potion _selectedPotion;
-
-        private readonly APIService _apiService;
         private readonly Repository _repository;
 
         public ObservableCollection<Potion> SavedPotionsToMake =>
             _repository.SavedPotionsToMake;
-        public ObservableCollection<Potion> PotionSearchResults { get; set; } = new();
+
         public Command ButtonSearchCommand { get; private set; }
-        public Command TapAddPotionCommand { get; private set; }
+        public Command TapViewPotionCommand { get; private set; }
         public Command DeletePotionCommand { get; private set; }
 
         public Command<Potion> SetSelectedPotionCommand { get; private set; }
 
-        public PotionsViewModel(APIService apiService, Repository repository)
+        public FavouritesViewModel(Repository repository)
         {
-            _apiService = apiService;
+
             _repository = repository;
-            ButtonSearchCommand = new Command(async () => await SearchPotionsAsync());
-            TapAddPotionCommand = new Command<Potion>((selectedPotion) => AddPotion(selectedPotion));
+            TapViewPotionCommand = new Command<Potion>((selectedPotion) => ViewPotion(selectedPotion));
             DeletePotionCommand = new Command<Potion>((selectedPotion) => DeletePotion(selectedPotion));
-            //SetSelectedPotionCommand = new Command<Potion>((selectedPotion) => SetSelectedPotion(selectedPotion));
+            SetSelectedPotionCommand = new Command<Potion>((selectedPotion) => SetSelectedPotion(selectedPotion));
 
         }
 
-        public async Task SearchPotionsAsync()
+
+        public void SetSelectedPotion(Potion selectedPotion)
         {
-            PotionSearchResults.Clear();
-            var potions = await _apiService.GetPotionsAsync(SearchParam);
-            foreach (var potion in potions)
-            {
-                PotionSearchResults.Add(potion);
-            }
+            _selectedPotion = selectedPotion;
         }
 
-        //public void SetSelectedPotion(Potion selectedPotion)
-        //{
-        //    _selectedPotion = selectedPotion;
-        //}
-
-        public void AddPotion(Potion selectedPotion) 
+        public void ViewPotion(Potion selectedPotion) 
         {
             if (selectedPotion != null)
             {
-                //_repository.AddPotionToSavedPotionsToMake(_selectedPotion);
-                SavedPotionsToMake.Add(selectedPotion);
+                
             }
         }
 
@@ -90,6 +72,17 @@ namespace HarryPotterPotions.ViewModels
             {
                 SavedPotionsToMake.Remove(selectedPotion);
             }
+        }
+
+
+        public event PropertyChangedEventHandler? PropertyChanged;
+
+        protected void OnPropertyChanged(
+            [CallerMemberName] string? propertyName = null)
+        {
+            PropertyChanged?.Invoke(
+                this,
+                new PropertyChangedEventArgs(propertyName));
         }
 
     }

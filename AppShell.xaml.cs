@@ -11,6 +11,7 @@ namespace HarryPotterPotions
             Routing.RegisterRoute("//" + nameof(ShopPage), typeof(ShopPage));
             Routing.RegisterRoute(nameof(CartPage), typeof(CartPage));
             Routing.RegisterRoute(nameof(PreferencesPage), typeof(PreferencesPage));
+            Routing.RegisterRoute(nameof(FavouritesPage), typeof(FavouritesPage));
         }
     }
 }

@@ -10,22 +10,26 @@
                 <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
             </ResourceDictionary.MergedDictionaries>
             <x:Double x:Key="GlobalFontSize">10</x:Double>
+            
             <Style TargetType="Label">
                 <Setter
             Property="FontSize"
             Value="{DynamicResource GlobalFontSize}" />
+                <Setter Property="FontFamily" Value="Texturina"/>
             </Style>
 
             <Style TargetType="Button">
                 <Setter
             Property="FontSize"
             Value="{DynamicResource GlobalFontSize}" />
+                <Setter Property="FontFamily" Value="Texturina"/>
             </Style>
 
             <Style TargetType="Entry">
                 <Setter
             Property="FontSize"
             Value="{DynamicResource GlobalFontSize}" />
+                <Setter Property="FontFamily" Value="Texturina"/>
             </Style>
         </ResourceDictionary>
         

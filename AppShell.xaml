@@ -17,6 +17,12 @@
                 ContentTemplate="{DataTemplate views:MainPage}"
                 Route="MainPage" />
         </Tab>
+        <Tab Title="Saved">
+            <ShellContent
+                Title="Saved Potions"
+                ContentTemplate="{DataTemplate views:FavouritesPage}"
+                Route="FavouritesPage" />
+        </Tab>
         <Tab Title="Online Shop">
             <ShellContent
                 Title="Shop"

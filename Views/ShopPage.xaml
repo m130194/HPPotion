@@ -9,9 +9,9 @@
              Title="Online Shop">
 
     <ScrollView>
-        <Grid RowDefinitions="30,*"
+        <Grid RowDefinitions="50,*"
             ColumnDefinitions="*">
-            <Label Text="Ingredients Available to Buy" Grid.Column="0" Grid.Row="0"/>
+            <Label Text="Ingredients Available to Buy" Grid.Column="0" Grid.Row="0" Style="{StaticResource Headline}" />
             <CollectionView ItemsSource="{Binding Ingredients}" Grid.Column="0" Grid.Row="1">
                 <CollectionView.EmptyView>
                     <Label Text="No items in shopping list." />
@@ -20,7 +20,7 @@
                     <DataTemplate x:DataType="model:Ingredient">
 
                         <Grid RowDefinitions="50,*"
-                                ColumnDefinitions="*,100,150"
+                                ColumnDefinitions="*,100,120"
                                 RowSpacing="5"
                                 ColumnSpacing="5"
                                 Margin="5"

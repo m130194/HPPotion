@@ -12,7 +12,7 @@
         <VerticalStackLayout
             Padding="30,0"
             Spacing="25">
-            <Entry Text="{Binding SearchParam}" />
+            <Entry Text="{Binding SearchParam}" Placeholder="Enter search term here"/>
 
             <Button x:Name="ButtonSearch" Text="Search" Command="{Binding ButtonSearchCommand}" />
 

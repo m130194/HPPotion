@@ -74,8 +74,16 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <MauiFont Remove="Resources\Fonts\Texturina.ttf" />
+	</ItemGroup>
+
+	<ItemGroup>
 	  <MauiXaml Remove="MainPage.xaml" />
 	  <MauiXaml Remove="Views\InventoryView.xaml" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Remove="Resources\Fonts\Texturina.ttf" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -99,6 +107,9 @@
 
 	<ItemGroup>
 	  <MauiXaml Update="Views\CartPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\FavouritesPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Views\MainPage.xaml">
