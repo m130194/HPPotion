@@ -8,29 +8,27 @@
              x:Name="ThisFavouritesPage"
              Title="FavouritesPage">
     <VerticalStackLayout>
-        <Grid RowDefinitions="50,*,50,*,*" ColumnDefinitions="*">
-            <Label Text="Potions To Make:" Grid.Row="0" Grid.Column="0"/>
-            <CollectionView ItemsSource="{Binding SavedPotionsToMake}" Grid.Row="1" Grid.Column="0">
+
+            <Label Text="Saved Potion Recipes" Style="{StaticResource Headline}"/>
+            <CollectionView ItemsSource="{Binding SavedPotionsToMake}" >
                 <CollectionView.EmptyView>
                     <Label Text="No saved potions." />
                 </CollectionView.EmptyView>
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="model:Potion">
+                    <VerticalStackLayout>
 
-                        <Grid RowDefinitions="*,*"
-                  ColumnDefinitions="4*,*"
-                  RowSpacing="10"
-                  ColumnSpacing="10">
-                            <Label Text="{Binding Name}" Grid.Row="0" Grid.Column="0">
-                                <Label.GestureRecognizers>
-                                    <TapGestureRecognizer Command="{Binding Source={x:Reference ThisFavouritesPage}, Path=BindingContext.TapViewPotionCommand}"
-                          CommandParameter="{Binding .}"
-      NumberOfTapsRequired="1" />
-                                </Label.GestureRecognizers>
-                            </Label>
-                            <Button Text="Delete" Command="{Binding Source={x:Reference ThisFavouritesPage}, Path=BindingContext.DeletePotionCommand}" CommandParameter="{Binding .}" BackgroundColor="Red" Grid.Row="0" Grid.Column="1" />
-                        </Grid>
-                    </DataTemplate>
+                        <Label Text="{Binding Name}" Style="{StaticResource SubHeadline}">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={x:Reference ThisFavouritesPage}, Path=BindingContext.TapViewPotionCommand}"
+                                        CommandParameter="{Binding .}"
+                                        NumberOfTapsRequired="1" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <Label Text="{Binding Ingredients}" HorizontalTextAlignment="Center"/>
+                        <Button Text="Delete" WidthRequest="120" Command="{Binding Source={x:Reference ThisFavouritesPage}, Path=BindingContext.DeletePotionCommand}" CommandParameter="{Binding .}" BackgroundColor="DarkRed" />
+                    </VerticalStackLayout>
+                </DataTemplate>
                 </CollectionView.ItemTemplate>
             </CollectionView>
 
@@ -45,21 +43,24 @@
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="10" />
                 </Border.StrokeShape>
-                <CollectionView ItemsSource="{Binding SavedPotionsToMake}" Grid.Row="4" Grid.Column="0">
+                <CollectionView ItemsSource="{Binding ViewPotionIngredients}">
                     <CollectionView.EmptyView>
                         <Label Text="No selected potion." />
                     </CollectionView.EmptyView>
                     <CollectionView.ItemTemplate>
                         <DataTemplate x:DataType="model:Potion">
 
-
+                        <VerticalStackLayout>
+                            <Label Text="{Binding .}" />
                             <Label Text="{Binding Ingredients}" />
+                        </VerticalStackLayout>
+                        
 
 
-                        </DataTemplate>
+                    </DataTemplate>
                     </CollectionView.ItemTemplate>
                 </CollectionView>
             </Border>
-        </Grid>
+
     </VerticalStackLayout>
 </ContentPage>

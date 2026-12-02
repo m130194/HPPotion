@@ -19,18 +19,18 @@ namespace HarryPotterPotions.ViewModels
 
         private Potion _selectedPotion;
 
-        //public Potion SelectedPotion
-        //{
-        //    get => _selectedPotion;
-        //    set
+        public Potion SelectedPotion
+        {
+            get => _selectedPotion;
+            set
 
-        //    {
-        //        _selectedPotion = value;
-        //        OnPropertyChanged();
-        //        //OnPropertyChanged(nameof(ViewPotionIngredients));
-        //    }
+            {
+                _selectedPotion = value;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(ViewPotionIngredients));
+            }
 
-        //}
+        }
 
         private readonly Repository _repository;
 
@@ -39,7 +39,7 @@ namespace HarryPotterPotions.ViewModels
         public ObservableCollection<Potion> SavedPotionsToMake =>
             _repository.SavedPotionsToMake;
 
-        public ObservableCollection<Potion> ViewPotionIngredients;
+        public ObservableCollection<Potion> ViewPotionIngredients = new();
 
         public Command ButtonSearchCommand { get; private set; }
         public Command TapViewPotionCommand { get; private set; }
@@ -51,7 +51,7 @@ namespace HarryPotterPotions.ViewModels
 
             _sqlService = sqlService;
             _repository = repository;
-            TapViewPotionCommand = new Command<Potion>((selectedPotion) => SetSelectedPotion(selectedPotion));
+            TapViewPotionCommand = new Command<Potion>((selectedPotion) => ViewPotion(selectedPotion));
             DeletePotionCommand = new Command<Potion>((selectedPotion) => DeletePotion(selectedPotion));
             SeePotionsAsync();
         }

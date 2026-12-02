@@ -12,8 +12,8 @@ namespace HarryPotterPotions.Models
 {
     public class Potion
     {
-        [PrimaryKey, AutoIncrement]
-        public string Id { get; set; } = String.Empty;
+
+        public string Id { get; set; }
         public string Name { get; set; } = String.Empty;
         public string Ingredients { get; set; } = String.Empty;
 
