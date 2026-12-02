@@ -21,7 +21,7 @@ namespace HarryPotterPotions.Models
         public List<Ingredient> IngredientsList { get; set; } = new List<Ingredient>();
 
         /// <summary>
-        /// empty constructor for SQLite
+        /// empty constructor for SQLite ORM
         /// </summary>
         public Potion()
         {

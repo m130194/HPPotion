@@ -5,10 +5,11 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
+using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace HarryPotterPotions.Models
 {
-    public class CartItem: INotifyPropertyChanged
+    public partial class CartItem: ObservableObject
     {
         [PrimaryKey, AutoIncrement]
         public int Id { get; set; }
@@ -17,28 +18,18 @@ namespace HarryPotterPotions.Models
 
         public int IngredientPrice { get; set; }
 
+        [property: Ignore]
         public int Price
         {
-            get => IngredientPrice * Quantity;
+            get => IngredientPrice * _quantity;
         }
 
         public bool PurchasedOrderStatus { get; set; } = false;
 
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(Price))]
         private int _quantity;
-        public int Quantity
-        {
-            get => _quantity;
-            set
-            {
-                if (_quantity != value)
-                {
-                    _quantity = value;
-                    OnPropertyChanged();
-                    OnPropertyChanged(nameof(Price));
-
-                }
-            }
-        }
+        
 
 
 
@@ -55,7 +46,7 @@ namespace HarryPotterPotions.Models
         public CartItem(string ingredientName, int quantity, int ingredientPrice)
         {
             IngredientName = ingredientName;
-            Quantity = quantity;
+            _quantity = quantity;
             IngredientPrice = ingredientPrice;
         }
 
@@ -63,14 +54,14 @@ namespace HarryPotterPotions.Models
 
 
 
-        public event PropertyChangedEventHandler? PropertyChanged;
+        //public event PropertyChangedEventHandler? PropertyChanged;
 
-        protected void OnPropertyChanged(
-            [CallerMemberName] string? propertyName = null)
-        {
-            PropertyChanged?.Invoke(
-                this,
-                new PropertyChangedEventArgs(propertyName));
-        }
+        //protected void OnPropertyChanged(
+        //    [CallerMemberName] string? propertyName = null)
+        //{
+        //    PropertyChanged?.Invoke(
+        //        this,
+        //        new PropertyChangedEventArgs(propertyName));
+        //}
     }
 }

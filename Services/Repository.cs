@@ -1,4 +1,5 @@
 ﻿
+using CommunityToolkit.Mvvm.ComponentModel;
 using HarryPotterPotions.Models;
 using System;
 using System.Collections.Generic;
@@ -11,7 +12,7 @@ using System.Text;
 
 namespace HarryPotterPotions.Services
 {
-    public class Repository : INotifyPropertyChanged
+    public class Repository
     {
         private readonly SQLService _sqlService;
 
@@ -75,7 +76,7 @@ namespace HarryPotterPotions.Services
             };
 
 
-            ShoppingCart.CollectionChanged += (s, e) => OnPropertyChanged(nameof(TotalCartPrice)); //this is the code in question
+            //ShoppingCart.CollectionChanged += (s, e) => OnPropertyChanged(nameof(TotalCartPrice));
 
 
         }
@@ -127,14 +128,16 @@ namespace HarryPotterPotions.Services
             Inventory.Add(newItem);
         }
 
-        public event PropertyChangedEventHandler? PropertyChanged;
 
-        protected void OnPropertyChanged(
-            [CallerMemberName] string? propertyName = null)
-        {
-            PropertyChanged?.Invoke(
-                this,
-                new PropertyChangedEventArgs(propertyName));
-        }
+
+        //public event PropertyChangedEventHandler? PropertyChanged;
+
+        //protected void OnPropertyChanged(
+        //    [CallerMemberName] string? propertyName = null)
+        //{
+        //    PropertyChanged?.Invoke(
+        //        this,
+        //        new PropertyChangedEventArgs(propertyName));
+        //}
     }
 }

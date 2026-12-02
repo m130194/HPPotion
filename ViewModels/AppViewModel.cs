@@ -31,15 +31,12 @@ namespace HarryPotterPotions.ViewModels
             }
         }
 
-        //this is for testing purposes. why is this always false?
-        bool hasValue = Preferences.Default.ContainsKey("GlobalFontSize");
 
         public AppViewModel()
         {
 
         }
 
-        //bool hasValue = Preferences.Default.ContainsKey("GlobalFontSize");
 
         public event PropertyChangedEventHandler? PropertyChanged;
 

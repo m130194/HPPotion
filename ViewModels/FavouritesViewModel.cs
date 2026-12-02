@@ -1,4 +1,6 @@
-﻿using HarryPotterPotions.Models;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using HarryPotterPotions.Models;
 using HarryPotterPotions.Services;
 using System;
 using System.Collections.Generic;
@@ -12,25 +14,13 @@ using System.Windows.Input;
 
 namespace HarryPotterPotions.ViewModels
 {
-    public class FavouritesViewModel : INotifyPropertyChanged
+    public partial class FavouritesViewModel : ObservableObject
 
     {
 
-
+        [ObservableProperty]
         private Potion _selectedPotion;
 
-        public Potion SelectedPotion
-        {
-            get => _selectedPotion;
-            set
-
-            {
-                _selectedPotion = value;
-                OnPropertyChanged();
-                OnPropertyChanged(nameof(ViewPotionIngredients));
-            }
-
-        }
 
         private readonly Repository _repository;
 
@@ -41,9 +31,9 @@ namespace HarryPotterPotions.ViewModels
 
         public ObservableCollection<Potion> ViewPotionIngredients = new();
 
-        public Command ButtonSearchCommand { get; private set; }
-        public Command TapViewPotionCommand { get; private set; }
-        public Command DeletePotionCommand { get; private set; }
+
+        //public Command TapViewPotionCommand { get; private set; }
+        //public Command DeletePotionCommand { get; private set; }
 
 
         public FavouritesViewModel(SQLService sqlService, Repository repository)
@@ -51,8 +41,8 @@ namespace HarryPotterPotions.ViewModels
 
             _sqlService = sqlService;
             _repository = repository;
-            TapViewPotionCommand = new Command<Potion>((selectedPotion) => ViewPotion(selectedPotion));
-            DeletePotionCommand = new Command<Potion>((selectedPotion) => DeletePotion(selectedPotion));
+            //TapViewPotionCommand = new Command<Potion>((selectedPotion) => ViewPotion(selectedPotion));
+            //DeletePotionCommand = new Command<Potion>((selectedPotion) => DeletePotion(selectedPotion));
             SeePotionsAsync();
         }
 
@@ -66,11 +56,12 @@ namespace HarryPotterPotions.ViewModels
             }
         }
 
-        public void SetSelectedPotion(Potion selectedPotion)
-        {
-            _selectedPotion = selectedPotion;
-        }
+        //public void SetSelectedPotion(Potion selectedPotion)
+        //{
+        //    _selectedPotion = selectedPotion;
+        //}
 
+        [RelayCommand]
         public void ViewPotion(Potion selectedPotion) 
         {
             if (selectedPotion != null)
@@ -79,6 +70,7 @@ namespace HarryPotterPotions.ViewModels
             }
         }
 
+        [RelayCommand]
         public void DeletePotion(Potion selectedPotion)
         {
             if (selectedPotion != null)
@@ -88,15 +80,15 @@ namespace HarryPotterPotions.ViewModels
         }
 
 
-        public event PropertyChangedEventHandler? PropertyChanged;
+        //public event PropertyChangedEventHandler? PropertyChanged;
 
-        protected void OnPropertyChanged(
-            [CallerMemberName] string? propertyName = null)
-        {
-            PropertyChanged?.Invoke(
-                this,
-                new PropertyChangedEventArgs(propertyName));
-        }
+        //protected void OnPropertyChanged(
+        //    [CallerMemberName] string? propertyName = null)
+        //{
+        //    PropertyChanged?.Invoke(
+        //        this,
+        //        new PropertyChangedEventArgs(propertyName));
+        //}
 
     }
 }
