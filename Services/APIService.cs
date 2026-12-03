@@ -58,21 +58,9 @@ namespace HarryPotterPotions.Services
                     Ingredients = Ingredients
                 };
 
-                if (!string.IsNullOrWhiteSpace(Ingredients))
-                {
-                    var stringIngredients = Ingredients
-                        .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
-                        .Select(i => i.Trim())
-                        .Where(i => !string.IsNullOrEmpty(i));
-
-                    foreach (var stringIngredient in stringIngredients)
-                    {
-                        //Ingredient ingredient = new Ingredient(stringIngredient);
-                        potion.IngredientsList.Add(stringIngredient);
-                    }
-                    ;
-                    potions.Add(potion);
-                }
+                
+                potions.Add(potion);
+                
 
             }
             

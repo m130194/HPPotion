@@ -116,6 +116,11 @@
                 <!--it looks like you were missing this closing collectionview-->   
                 </CollectionView>
             </Grid>
+            <Button Text="Place Order"
+                    Command="{Binding Source={x:Reference ThisCartPage}, Path=BindingContext.PlaceOrderCommand}"
+                    Grid.Column="0" Grid.Row="4"
+                    Style="{StaticResource GreenButton}"
+                    WidthRequest="200"/>
             <!--<Label Text="{Binding Source={x:Reference ThisCartPage}, Path=BindingContext.TotalCartPrice, StringFormat='Cart total $ {0:F2}'}" Grid.Column="4" Grid.Row="3"/>-->
         </StackLayout>
     </ScrollView>
