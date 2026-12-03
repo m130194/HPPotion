@@ -68,8 +68,8 @@ namespace HarryPotterPotions.ViewModels
         //    TotalCartPrice = totalPrice;
         //}
 
-
-        //private void OnShoppingCartChanged(object? sender, NotifyCollectionChangedEventArgs e)
+        ////delegate adding that method to it's list of methods to run when that CollectionChanged event happens
+        //private void OnShoppingCartCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
         //{
         //    // This method runs whenever items are added, removed, moved, or cleared
         //    CalculateTotalPriceShoppingCart();
@@ -117,9 +117,9 @@ namespace HarryPotterPotions.ViewModels
 
             //ButtonAddCartItemsToInventoryCommand = new Command<ObservableCollection<CartItem>>(AddItemsToInventory);
 
-            
 
-            //ShoppingCart.CollectionChanged += OnShoppingCartChanged;
+            //delegate the OnShoppingCartCollectionChanged method to the CollectionChanged event of the ShoppingCart collection
+            //ShoppingCart.CollectionChanged += OnShoppingCartCollectionChanged;
         }
 
 

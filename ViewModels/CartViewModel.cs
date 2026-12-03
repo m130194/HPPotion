@@ -1,4 +1,5 @@
 ﻿
+
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using HarryPotterPotions.Models;
@@ -15,10 +16,10 @@ using System.Windows.Input;
 
 namespace HarryPotterPotions.ViewModels
 {
-    
+
     public partial class CartViewModel : ObservableObject
     {
-        
+
 
         private readonly SQLService _sqlService;
         private readonly Repository _repository;
@@ -30,14 +31,14 @@ namespace HarryPotterPotions.ViewModels
         //public Command SearchCommand { get; private set; }
         //public Command EditQuantityCommand { get; private set; }
 
-        [ObservableProperty]
-        private int _totalCartPrice;
+        //[ObservableProperty]
+        //private int _totalCartPrice;
 
-
+        public int TotalCartPrice => ShoppingCart.Sum(item => item.Price);
 
         public CartViewModel(SQLService SqlService, Repository repository)
         {
-            
+
             _sqlService = SqlService;
             _repository = repository;
 
@@ -51,7 +52,15 @@ namespace HarryPotterPotions.ViewModels
             //ButtonDeleteCommand = new Command<CartItem>(async (item) => await RemoveItemAsync(item));
 
 
-            //ShoppingCart.CollectionChanged += OnShoppingCartChanged;
+            //delegate the OnShoppingCartCollectionChanged method to the CollectionChanged event of the ShoppingCart collection
+            // ShoppingCart which is an ObservableCollection has an event called CollectionChanged… that's the one that looks at add, remove, move etc and tells the UI "something has changed, you need to update…
+
+            //But here it is doing += which means to add something…
+
+            //The thing it is adding is OnItemsCollectionChanged which is… a method(you'll also hear it called a delegate I think.
+
+            //Basically it's adding that method to it's list of methods to run when that CollectionChanged event happens
+            ShoppingCart.CollectionChanged += OnShoppingCartCollectionChanged;
         }
 
         [RelayCommand]
@@ -91,7 +100,7 @@ namespace HarryPotterPotions.ViewModels
             }
         }
 
-        
+
         [RelayCommand]
         public async Task UpdateItemQuantityAsync(CartItem item)
         {
@@ -116,7 +125,7 @@ namespace HarryPotterPotions.ViewModels
 
         //private void CalculateTotalPriceShoppingCart()
         //{
-        //    // add the code here which calculates the shopping cart total price
+        //    // the code here which calculates the shopping cart total price
         //    int totalPrice = 0;
         //    foreach (CartItem item in ShoppingCart)
         //    {
@@ -126,33 +135,46 @@ namespace HarryPotterPotions.ViewModels
         //}
 
 
-        //private void OnShoppingCartChanged(object? sender, NotifyCollectionChangedEventArgs e)
-        //{
-        //    // This method runs whenever items are added, removed, moved, or cleared
-        //    CalculateTotalPriceShoppingCart();
-        //    if (e.OldItems != null)
-        //    {
-        //        foreach (CartItem item in e.OldItems)
-        //            item.PropertyChanged -= OnItemPropertyChanged;
-        //    }
 
-        //    if (e.NewItems != null)
-        //    {
-        //        foreach (CartItem item in e.NewItems)
-        //            item.PropertyChanged += OnItemPropertyChanged;
-        //    }
 
-        //    OnPropertyChanged(nameof(TotalCartPrice));
-        //}
 
-        //private void OnItemPropertyChanged(object? sender, PropertyChangedEventArgs e)
-        //{
-        //    if (e.PropertyName == nameof(CartItem.Quantity))
-        //    {
-        //        CalculateTotalPriceShoppingCart();
-        //        OnPropertyChanged(nameof(TotalCartPrice));
-        //    }
-        //}
+
+
+
+        //delegate adding that method to it's list of methods to run when that CollectionChanged event happens
+        //It looks at each item within the observable collection and it then modifies that items PropertyChanged event… adds a delgate/method ‘OnItemPropertyChanged’.
+        //Notice how that same method name is mentioned two times
+        //So the first one adds it… to a list of methods it needs to run, and the conditional below it removes it.
+        private void OnShoppingCartCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
+        {
+            // This method runs whenever items are added, removed, moved, or cleared
+            //CalculateTotalPriceShoppingCart();
+
+            // If there are old items (items that were removed), unsubscribe from their PropertyChanged event
+            if (e.OldItems != null)
+            {
+                foreach (CartItem item in e.OldItems)
+                    item.PropertyChanged -= OnItemPropertyChanged;
+            }
+
+            // If there are new items (items that were added), subscribe to their PropertyChanged event
+            if (e.NewItems != null)
+            {
+                foreach (CartItem item in e.NewItems)
+                    item.PropertyChanged += OnItemPropertyChanged;
+            }
+
+            OnPropertyChanged(nameof(TotalCartPrice));
+        }
+
+        private void OnItemPropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(CartItem.Quantity))
+            {
+                //CalculateTotalPriceShoppingCart();
+                OnPropertyChanged(nameof(TotalCartPrice));
+            }
+        }
 
 
 
