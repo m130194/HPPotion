@@ -1,4 +1,4 @@
-﻿using Android.Renderscripts;
+﻿
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using HarryPotterPotions.Models;
@@ -91,21 +91,22 @@ namespace HarryPotterPotions.ViewModels
             }
         }
 
-        //ERROR MESSAGE MVVMTK0007 Cannot apply [RelayCommand] to methods with a signature that doesn't match any of the existing relay command types
+        
         [RelayCommand]
-        public async Task UpdateItemQuantityAsync(CartItem item, int newQuantity)
+        public async Task UpdateItemQuantityAsync(CartItem item)
         {
             int itemId = item.Id;
-            newQuantity = item.Quantity; // Assuming you want to use the updated quantity from the item object
-            await _sqlService.UpdateItemQuantityByIdAsync(itemId, newQuantity);
-            //if (result == 0)
-            //{
-            //    // Handle the case where the update failed, e.g., show an error message to the user
-            //}
-            //if (result != 0)
-            //{
-            //    //OnPropertyChanged(nameof(ShoppingCart)); // Notify that the ShoppingCart collection has changed
-            //}
+            int newQuantity = (item.Quantity + 1); // Assuming you want to increase the quantity by 1
+            int result = await _sqlService.UpdateItemQuantityByIdAsync(itemId, newQuantity);
+            if (result != 0)
+            {
+                item.Quantity = newQuantity;
+            }
+            if (result == 0)
+            {
+                // Handle the error, e.g., show a message to the user
+                //return;
+            }
             SeeItemsAsync(); // Refresh the inventory to reflect the updated quantity
         }
 

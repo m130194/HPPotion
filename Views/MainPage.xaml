@@ -14,7 +14,7 @@
             Spacing="25">
             <Entry Text="{Binding SearchParam}" Placeholder="Enter search term here"/>
 
-            <Button x:Name="ButtonSearch" Text="Search" Command="{Binding ButtonSearchCommand}" />
+            <Button x:Name="ButtonSearch" Text="Search" Command="{Binding SearchPotionsCommand}" />
 
             <CollectionView ItemsSource="{Binding PotionSearchResults}">
                 <CollectionView.ItemTemplate>
@@ -23,7 +23,7 @@
                             <Label
                                 Text="{Binding Name}">
                                 <Label.GestureRecognizers>
-                                    <TapGestureRecognizer Command="{Binding Source={x:Reference ThisMainPage}, Path=BindingContext.TapAddPotionCommand}"
+                                    <TapGestureRecognizer Command="{Binding Source={x:Reference ThisMainPage}, Path=BindingContext.AddPotionCommand}"
                                                           CommandParameter="{Binding .}"
                                       NumberOfTapsRequired="1" />
                                 </Label.GestureRecognizers>

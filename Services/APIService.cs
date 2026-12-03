@@ -5,7 +5,6 @@ using System.Collections.Generic;
 using System.Text.Json;
 using System.Net.Http;
 using System.Text;
-using HarryPotterPotions.Models;
 using System.Text.Json.Nodes;
 
 namespace HarryPotterPotions.Services
@@ -28,17 +27,6 @@ namespace HarryPotterPotions.Services
             }
 
             string contentString = await response.Content.ReadAsStringAsync();
-
-            //var result = JsonConvert.DeserializeAnonymousType(
-            //    contentString,
-            //    new
-            //    {
-            //        data = new List<Potion>()
-            //    });
-
-            //List<Potion> potions = result!.data;
-
-            //return potions.ConvertAll<Potion>(x => x);
             
             JsonNode rootNode = JsonNode.Parse(contentString);
 
@@ -47,6 +35,9 @@ namespace HarryPotterPotions.Services
                 PropertyNameCaseInsensitive = true,
                 WriteIndented = true
             };
+
+            //key "data" contains the array of potions
+            //key "attributes" contains the properties of each potion
 
             JsonNode data = rootNode!["data"];
 
@@ -66,6 +57,7 @@ namespace HarryPotterPotions.Services
                     Name = Name,
                     Ingredients = Ingredients
                 };
+                
                 if (!string.IsNullOrWhiteSpace(Ingredients))
                 {
                     var stringIngredients = Ingredients

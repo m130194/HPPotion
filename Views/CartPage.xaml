@@ -39,29 +39,29 @@
                                 <Button 
                                         Text="Save" 
                                         x:Name="SaveQuantityButton" 
-                                        Command="{Binding Source={x:Reference ThisCartPage}, Path=BindingContext.EditQuantityCommand}" 
+                                        Command="{Binding Source={x:Reference ThisCartPage}, Path=BindingContext.UpdateItemQuantityCommand}" 
                                             CommandParameter="{Binding .}" 
                                             Grid.Column="0" 
                                             Grid.Row="0" />
 
                                 <Stepper 
-                                        Value="{Binding Quantity, Mode=TwoWay}" 
+                                        Value="{Binding Quantity}" 
                                         Increment="1" 
                                         Minimum="1" 
                                         x:Name="QuantityStepper"
-                                        Rotation="270"
+                                        
                                         Grid.Column="1" 
                                         Grid.Row="0" />
 
                                 <Label 
-                                        Text="{Binding Source={x:Reference QuantityStepper}, Path=Value}" 
+                                        Text="{Binding Quantity}" 
                                         Grid.Column="2" 
                                         Grid.Row="0"/>
 
                                 <!--<Entry Placeholder="{Binding Quantity}" Text="{Binding Source={x:Reference ThisCartPage}, Mode=TwoWay, Path=CommandParameter.Quantity}" Grid.Column="1" Grid.Row="0"/>-->
                                 <Label Text="{Binding IngredientName}" Grid.Column="3" Grid.Row="0"/>
                                 <Label Text="{Binding Price, StringFormat='$ {0:F2}'}" Grid.Column="4" Grid.Row="0"/>
-                                <Button Text="🗑" Command="{Binding Source={x:Reference ThisCartPage}, Path=BindingContext.ButtonDeleteCommand}" CommandParameter="{Binding .}" Grid.Column="5" Grid.Row="0"/>
+                                <Button Text="🗑" Command="{Binding Source={x:Reference ThisCartPage}, Path=BindingContext.RemoveItemCommand}" CommandParameter="{Binding .}" Grid.Column="5" Grid.Row="0"/>
 
                             </Grid>
                         </DataTemplate>

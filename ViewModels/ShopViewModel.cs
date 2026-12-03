@@ -1,4 +1,6 @@
-﻿using HarryPotterPotions.Models;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using HarryPotterPotions.Models;
 using HarryPotterPotions.Services;
 using System;
 using System.Collections.Generic;
@@ -16,7 +18,7 @@ namespace HarryPotterPotions.ViewModels
 {
 
 
-    public class ShopViewModel : INotifyPropertyChanged
+    public partial class ShopViewModel : ObservableObject
     {
 
         private readonly SQLService _sqlService;
@@ -46,10 +48,10 @@ namespace HarryPotterPotions.ViewModels
 
 
 
-        public Command HandleIngredientClickedAddCommand { get; private set; }
-        public Command ButtonDeleteItemFromShoppingCartCommand { get; private set; }
+        //public Command HandleIngredientClickedAddCommand { get; private set; }
+        //public Command ButtonDeleteItemFromShoppingCartCommand { get; private set; }
 
-        public Command ButtonAddCartItemsToInventoryCommand { get; private set; }
+        //public Command ButtonAddCartItemsToInventoryCommand { get; private set; }
 
 
 
@@ -108,8 +110,10 @@ namespace HarryPotterPotions.ViewModels
         {
             _repository = repository;
             _sqlService = sqlService;
-            HandleIngredientClickedAddCommand = new Command<Ingredient>(AddItemToShoppingCart);
-            ButtonDeleteItemFromShoppingCartCommand = new Command<CartItem>(RemoveItemFromShoppingCart);
+            //HandleIngredientClickedAddCommand = new Command<Ingredient>(AddItemToShoppingCart);
+            //ButtonDeleteItemFromShoppingCartCommand = new Command<CartItem>(RemoveItemFromShoppingCart);
+
+
 
             //ButtonAddCartItemsToInventoryCommand = new Command<ObservableCollection<CartItem>>(AddItemsToInventory);
 
@@ -118,15 +122,15 @@ namespace HarryPotterPotions.ViewModels
             //ShoppingCart.CollectionChanged += OnShoppingCartChanged;
         }
 
-        
 
+        [RelayCommand]
         public async void AddItemToShoppingCart(Ingredient ingredient)
         {
             await _sqlService.InsertCartItemAsync(ingredient.Name, ingredient.IngredientPrice);
             _repository.AddItemToShoppingCart(ingredient);
         }
 
-
+        [RelayCommand]
         public void RemoveItemFromShoppingCart(CartItem item)
         {
             _repository.RemoveItemFromShoppingCart(item);
@@ -134,7 +138,7 @@ namespace HarryPotterPotions.ViewModels
 
 
 
-
+        [RelayCommand]
         public async Task SaveCartItemAsync(CartItem newCartItem)
         {
             
@@ -186,14 +190,17 @@ namespace HarryPotterPotions.ViewModels
         //}
 
 
-        public event PropertyChangedEventHandler? PropertyChanged;
 
-        protected void OnPropertyChanged(
-            [CallerMemberName] string? propertyName = null)
-        {
-            PropertyChanged?.Invoke(
-                this,
-                new PropertyChangedEventArgs(propertyName));
-        }
+
+
+        //public event PropertyChangedEventHandler? PropertyChanged;
+
+        //protected void OnPropertyChanged(
+        //    [CallerMemberName] string? propertyName = null)
+        //{
+        //    PropertyChanged?.Invoke(
+        //        this,
+        //        new PropertyChangedEventArgs(propertyName));
+        //}
     }
 }
