@@ -15,12 +15,12 @@ namespace HarryPotterPotions.Views
             BindingContext = vm;
         }
 
-        private async void OnGoToShoppingListClicked(object sender, EventArgs e)
-        {
-            //Navigation.PushAsync(new ShoppingListPage());
-            await Shell.Current.GoToAsync("//" + nameof(ShopPage));
-            //Shell.Current.GoToAsync("ShoppingCart");
+        //private async void OnGoToShoppingListClicked(object sender, EventArgs e)
+        //{
+        //    //Navigation.PushAsync(new ShoppingListPage());
+        //    await Shell.Current.GoToAsync("//" + nameof(ShopPage));
+        //    //Shell.Current.GoToAsync("ShoppingCart");
 
-        }
+        //}
     }
 }

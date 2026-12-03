@@ -29,21 +29,30 @@
                     </CollectionView.EmptyView>
                     <CollectionView.ItemTemplate>
                         <DataTemplate x:DataType="models:CartItem">
-                            <Grid RowDefinitions="*"
-                                  ColumnDefinitions="*,*,30,2*,*,*"
+                            <Grid RowDefinitions="100"
+                                  ColumnDefinitions="40,40,*,3*,2*,60"
                                   RowSpacing="1"
-                                  ColumnSpacing="2"
+                                  ColumnSpacing="10"
                                   Margin="1"
                                   Padding="1">
 
                                 <Button 
                                         Text="+" 
                                         x:Name="SaveQuantityButton" 
-                                        Command="{Binding Source={x:Reference ThisCartPage}, Path=BindingContext.UpdateItemQuantityCommand}" 
+                                        Command="{Binding Source={x:Reference ThisCartPage}, Path=BindingContext.IncreaseItemQuantityCommand}" 
                                             CommandParameter="{Binding .}" 
                                             Grid.Column="0" 
-                                            Grid.Row="0" />
-
+                                            Grid.Row="0"
+                                            HeightRequest="50"
+                                            VerticalOptions="Start"/>
+                                <Button 
+                                        Text="-" 
+                                        Command="{Binding Source={x:Reference ThisCartPage}, Path=BindingContext.DecreaseItemQuantityCommand}" 
+                                        CommandParameter="{Binding .}" 
+                                        Grid.Column="1" 
+                                        Grid.Row="0"
+                                        HeightRequest="50"
+                                        VerticalOptions="Start"/>
                                 <!--<Stepper 
                                         Value="{Binding Quantity}" 
                                         Increment="1" 
@@ -61,17 +70,22 @@
                                 <!--<Entry Placeholder="{Binding Quantity}" Text="{Binding Source={x:Reference ThisCartPage}, Mode=TwoWay, Path=CommandParameter.Quantity}" Grid.Column="1" Grid.Row="0"/>-->
                                 <Label Text="{Binding IngredientName}" Grid.Column="3" Grid.Row="0"/>
                                 <Label Text="{Binding Price, StringFormat='$ {0:F2}'}" Grid.Column="4" Grid.Row="0"/>
-                                <Button Text="🗑" Command="{Binding Source={x:Reference ThisCartPage}, Path=BindingContext.RemoveItemCommand}" CommandParameter="{Binding .}" Grid.Column="5" Grid.Row="0"/>
+                                <Button Text="🗑"
+                                        Command="{Binding Source={x:Reference ThisCartPage}, Path=BindingContext.RemoveItemCommand}"
+                                        CommandParameter="{Binding .}"
+                                        Grid.Column="5" Grid.Row="0" Padding="2"
+                                        HeightRequest="50"
+                                        VerticalOptions="Start"/>
 
                             </Grid>
                         </DataTemplate>
                     </CollectionView.ItemTemplate>
 
                     <CollectionView.Header>
-                        <Grid ColumnDefinitions="*,*,*,2*,*,*" Margin="0,8" HeightRequest="40" ColumnSpacing="8">
-                            <Label Text="Click" Grid.Column="0"  />
-                            <Label Text="Adjust" Grid.Column="1"  />
-                            <Label Text="Quantity" Grid.Column="2"  />
+                        <Grid ColumnDefinitions="40,40,*,3*,2*,60" Margin="0,8" HeightRequest="40" ColumnSpacing="8">
+                            <!--<Label Text="Click" Grid.Column="0"  />
+                            <Label Text="Adjust" Grid.Column="1"  />-->
+                            <Label Text="Qty" Grid.Column="2"  />
                             <Label Text="Name" Grid.Column="3" />
                             <Label Text="Price" Grid.Column="4" />
                             <Label Text="Delete" Grid.Column="5" />
@@ -81,7 +95,7 @@
                     <CollectionView.FooterTemplate>
 
                         <DataTemplate x:DataType="x:Int32">
-                            <Grid ColumnDefinitions="*,*,*,2*,*,*" Margin="0,8" HeightRequest="40" ColumnSpacing="8">
+                            <Grid ColumnDefinitions="40,40,*,3*,2*,60" Margin="0,8" HeightRequest="40" ColumnSpacing="8">
                                 <Label 
                                     Text="{Binding Source={x:Reference ThisCartPage}, Path=BindingContext.TotalCartPrice, StringFormat='Cart total $ {0:F2}'}" 
                                     Grid.Column="3" 

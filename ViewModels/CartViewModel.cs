@@ -48,7 +48,7 @@ namespace HarryPotterPotions.ViewModels
 
 
             //ButtonRefreshCommand = new Command(async () => await SeeItemsAsync());
-            //EditQuantityCommand = new Command<CartItem>(async (item) => await UpdateItemQuantityAsync(item, item.Quantity));
+            //EditQuantityCommand = new Command<CartItem>(async (item) => await IncreaseItemQuantityAsync(item, item.Quantity));
             //ButtonSaveCommand = new Command<CartItem>(async (newItem) => await SaveItemAsync(newItem));
             //ButtonDeleteCommand = new Command<CartItem>(async (item) => await RemoveItemAsync(item));
 
@@ -103,7 +103,7 @@ namespace HarryPotterPotions.ViewModels
 
 
         [RelayCommand]
-        public async Task UpdateItemQuantityAsync(CartItem item)
+        public async Task IncreaseItemQuantityAsync(CartItem item)
         {
             int itemId = item.Id;
             int newQuantity = (item.Quantity + 1); // Assuming you want to increase the quantity by 1
@@ -119,7 +119,22 @@ namespace HarryPotterPotions.ViewModels
             SeeItemsAsync(); // Refresh the inventory to reflect the updated quantity
         }
 
-
+        [RelayCommand]
+        public async Task DecreaseItemQuantityAsync(CartItem item)
+        {
+            int itemId = item.Id;
+            int newQuantity = (item.Quantity - 1); // Assuming you want to increase the quantity by 1
+            int result = await _sqlService.UpdateItemQuantityByIdAsync(itemId, newQuantity);
+            if (result != 0)
+            {
+                item.Quantity = newQuantity;
+            }
+            if (result == 0)
+            {
+                // Handle the error, e.g., show a message to the user
+            }
+            SeeItemsAsync(); // Refresh the inventory to reflect the updated quantity
+        }
 
 
 

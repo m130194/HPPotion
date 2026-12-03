@@ -6,10 +6,13 @@
              xmlns:model="clr-namespace:HarryPotterPotions.Models"
              x:DataType="viewmodel:FavouritesViewModel"
              x:Name="ThisFavouritesPage"
-             Title="FavouritesPage">
+             Title="Saved Potion Recipes">
+    <ScrollView>
+        
     <VerticalStackLayout>
 
             <Label Text="Saved Potion Recipes" Style="{StaticResource Headline}"/>
+            
             <CollectionView ItemsSource="{Binding SavedPotionsToMake}" >
                 <CollectionView.EmptyView>
                     <Label Text="No saved potions." />
@@ -63,4 +66,5 @@
             </Border>
 
     </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

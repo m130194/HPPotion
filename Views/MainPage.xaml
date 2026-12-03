@@ -53,7 +53,7 @@
                     <RoundRectangle CornerRadius="10" />
                 </Border.StrokeShape>
                 <Grid RowDefinitions="50,*" ColumnDefinitions="*">
-                <Label Text="Potions To Make:" Grid.Row="0" Grid.Column="0"/>
+                <Label Text="Saved Potion Recipes" Grid.Row="0" Grid.Column="0" Style="{StaticResource SubHeadline}"/>
             <CollectionView ItemsSource="{Binding SavedPotionsToMake}" Grid.Row="1" Grid.Column="0">
                 <CollectionView.EmptyView>
                     <Label Text="No saved potions." />
@@ -62,7 +62,7 @@
                     <DataTemplate x:DataType="Models:Potion">
 
                             <Grid RowDefinitions="*"
-                              ColumnDefinitions="4*,*"
+                              ColumnDefinitions="*,100"
                               RowSpacing="10"
                               ColumnSpacing="10">
                             <Label Text="{Binding Name}" Grid.Row="0" Grid.Column="0"/>

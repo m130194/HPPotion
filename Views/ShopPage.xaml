@@ -20,7 +20,7 @@
                     <DataTemplate x:DataType="model:Ingredient">
 
                         <Grid RowDefinitions="50,*"
-                                ColumnDefinitions="*,100,120"
+                                ColumnDefinitions="*,100,150"
                                 RowSpacing="5"
                                 ColumnSpacing="5"
                                 Margin="5"
@@ -28,7 +28,7 @@
 
                             <Label Text="{Binding Name}" VerticalOptions="Center" Grid.Column="0" Grid.Row="1"/>
                             <Label Text="{Binding IngredientPrice, StringFormat='$ {0:F2}'}" Grid.Column="1" Grid.Row="1" />
-                            <Button Text="Add to Cart" Command="{Binding Source={x:Reference ThisShopPage}, Path=BindingContext.HandleIngredientClickedAddCommand}" CommandParameter="{Binding .}" Grid.Column="2" Grid.Row="1" BackgroundColor="DarkGreen"/>
+                            <Button Text="Add to Cart" Command="{Binding Source={x:Reference ThisShopPage}, Path=BindingContext.AddItemToShoppingCartCommand}" CommandParameter="{Binding .}" Grid.Column="2" Grid.Row="1" BackgroundColor="DarkGreen"/>
 
 
                         </Grid>

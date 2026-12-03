@@ -82,8 +82,6 @@ namespace HarryPotterPotions.Services
             if (cartItem is not null)
             {
                 cartItem.Quantity++;
-                // add async method here to increase quantity?
-                //UpdateItemQuantityAsync(cartItem, cartItem.Quantity);
             }
             else
             {
@@ -91,7 +89,6 @@ namespace HarryPotterPotions.Services
                 int ingredientPrice = ingredient.IngredientPrice;
                 CartItem newCartItem = new CartItem(ingredientName, 1, ingredientPrice);
                 ShoppingCart.Add(newCartItem);
-                //SaveCartItemAsync(newCartItem);
             }
         }
 

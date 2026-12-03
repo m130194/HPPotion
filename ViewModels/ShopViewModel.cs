@@ -75,7 +75,7 @@ namespace HarryPotterPotions.ViewModels
 
 
         [RelayCommand]
-        public async void AddItemToShoppingCart(Ingredient ingredient)
+        public async Task AddItemToShoppingCart(Ingredient ingredient)
         {
             await _sqlService.InsertCartItemAsync(ingredient.Name, ingredient.IngredientPrice);
             _repository.AddItemToShoppingCart(ingredient);
@@ -104,7 +104,7 @@ namespace HarryPotterPotions.ViewModels
 
 
 
-        //public async Task UpdateItemQuantityAsync(CartItem item, int newQuantity)
+        //public async Task IncreaseItemQuantityAsync(CartItem item, int newQuantity)
         //{
         //    int itemId = item.Id;
         //    newQuantity = item.Quantity; // Assuming you want to use the updated quantity from the item object
