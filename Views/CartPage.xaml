@@ -37,21 +37,21 @@
                                   Padding="1">
 
                                 <Button 
-                                        Text="Save" 
+                                        Text="+" 
                                         x:Name="SaveQuantityButton" 
                                         Command="{Binding Source={x:Reference ThisCartPage}, Path=BindingContext.UpdateItemQuantityCommand}" 
                                             CommandParameter="{Binding .}" 
                                             Grid.Column="0" 
                                             Grid.Row="0" />
 
-                                <Stepper 
+                                <!--<Stepper 
                                         Value="{Binding Quantity}" 
                                         Increment="1" 
                                         Minimum="1" 
                                         x:Name="QuantityStepper"
                                         
                                         Grid.Column="1" 
-                                        Grid.Row="0" />
+                                        Grid.Row="0" />-->
 
                                 <Label 
                                         Text="{Binding Quantity}" 

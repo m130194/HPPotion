@@ -40,18 +40,7 @@ namespace HarryPotterPotions.Services
         /// <summary>
         /// Sum of all individual item prices in collection ShoppingCart
         /// </summary>
-        public int TotalCartPrice
-        {
-            get
-            {
-                int totalPrice = 0;
-                foreach (CartItem item in ShoppingCart)
-                {
-                    totalPrice += item.Price;
-                }
-                return totalPrice;
-            }
-        }
+        public int TotalCartPrice => ShoppingCart.Sum(item => item.Price);
 
         public Repository(SQLService SqlService)
         {

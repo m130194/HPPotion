@@ -34,7 +34,8 @@ namespace HarryPotterPotions.ViewModels
         //[ObservableProperty]
         //private int _totalCartPrice;
 
-        public int TotalCartPrice => ShoppingCart.Sum(item => item.Price);
+
+        public int TotalCartPrice => _repository.TotalCartPrice;
 
         public CartViewModel(SQLService SqlService, Repository repository)
         {
@@ -114,7 +115,6 @@ namespace HarryPotterPotions.ViewModels
             if (result == 0)
             {
                 // Handle the error, e.g., show a message to the user
-                //return;
             }
             SeeItemsAsync(); // Refresh the inventory to reflect the updated quantity
         }

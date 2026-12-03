@@ -29,6 +29,8 @@ namespace HarryPotterPotions.ViewModels
 
         public ObservableCollection<CartItem> ShoppingCart => _repository.ShoppingCart;
 
+        public int TotalCartPrice => _repository.TotalCartPrice;
+
 
 
         //private int _totalCartPrice;
@@ -55,57 +57,6 @@ namespace HarryPotterPotions.ViewModels
 
 
 
-
-
-        //private void CalculateTotalPriceShoppingCart()
-        //{
-        //    // add the code here which calculates the shopping cart total price
-        //    int totalPrice = 0;
-        //    foreach (CartItem item in ShoppingCart)
-        //    {
-        //        totalPrice += item.Price;
-        //    }
-        //    TotalCartPrice = totalPrice;
-        //}
-
-        ////delegate adding that method to it's list of methods to run when that CollectionChanged event happens
-        //private void OnShoppingCartCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
-        //{
-        //    // This method runs whenever items are added, removed, moved, or cleared
-        //    CalculateTotalPriceShoppingCart();
-        //    if (e.OldItems != null)
-        //    {
-        //        foreach (CartItem item in e.OldItems)
-        //            item.PropertyChanged -= OnItemPropertyChanged;
-        //    }
-
-        //    if (e.NewItems != null)
-        //    {
-        //        foreach (CartItem item in e.NewItems)
-        //            item.PropertyChanged += OnItemPropertyChanged;
-        //    }
-
-        //    OnPropertyChanged(nameof(TotalCartPrice));
-        //}
-
-        //private void OnItemPropertyChanged(object? sender, PropertyChangedEventArgs e)
-        //{
-        //    if (e.PropertyName == nameof(CartItem.Quantity))
-        //    {
-        //        CalculateTotalPriceShoppingCart();
-        //        OnPropertyChanged(nameof(TotalCartPrice));
-        //    }
-        //}
-
-
-
-
-
-
-
-
-
-
         public ShopViewModel(SQLService sqlService, Repository repository)
         {
             _repository = repository;
@@ -119,7 +70,7 @@ namespace HarryPotterPotions.ViewModels
 
 
             //delegate the OnShoppingCartCollectionChanged method to the CollectionChanged event of the ShoppingCart collection
-            //ShoppingCart.CollectionChanged += OnShoppingCartCollectionChanged;
+            ShoppingCart.CollectionChanged += OnShoppingCartCollectionChanged;
         }
 
 
@@ -190,7 +141,40 @@ namespace HarryPotterPotions.ViewModels
         //}
 
 
+        //delegate adding that method to it's list of methods to run when that CollectionChanged event happens
+        //It looks at each item within the observable collection and it then modifies that items PropertyChanged event… adds a delgate/method ‘OnItemPropertyChanged’.
+        //Notice how that same method name is mentioned two times
+        //So the first one adds it… to a list of methods it needs to run, and the conditional below it removes it.
+        private void OnShoppingCartCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
+        {
+            // This method runs whenever items are added, removed, moved, or cleared
+            //CalculateTotalPriceShoppingCart();
 
+            // If there are old items (items that were removed), unsubscribe from their PropertyChanged event
+            if (e.OldItems != null)
+            {
+                foreach (CartItem item in e.OldItems)
+                    item.PropertyChanged -= OnItemPropertyChanged;
+            }
+
+            // If there are new items (items that were added), subscribe to their PropertyChanged event
+            if (e.NewItems != null)
+            {
+                foreach (CartItem item in e.NewItems)
+                    item.PropertyChanged += OnItemPropertyChanged;
+            }
+
+            OnPropertyChanged(nameof(TotalCartPrice));
+        }
+
+        private void OnItemPropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(CartItem.Quantity))
+            {
+                //CalculateTotalPriceShoppingCart();
+                OnPropertyChanged(nameof(TotalCartPrice));
+            }
+        }
 
 
         //public event PropertyChangedEventHandler? PropertyChanged;
