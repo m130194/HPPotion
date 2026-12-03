@@ -34,59 +34,31 @@ BackgroundColor="#EEBA30">
                             </Border.StrokeShape>
                             <VerticalStackLayout>
 
-                        <Label Text="{Binding Name}" Style="{StaticResource SubHeadline}">
-                            <Label.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding Source={x:Reference ThisFavouritesPage}, Path=BindingContext.TapViewPotionCommand}"
+                                <Label Text="{Binding Name}" Style="{StaticResource SubHeadline}">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Source={x:Reference ThisFavouritesPage}, Path=BindingContext.TapViewPotionCommand}"
                                         CommandParameter="{Binding .}"
-                                        NumberOfTapsRequired="1" />
-                            </Label.GestureRecognizers>
-                        </Label>
-                            <!-- Inner list without nested scrolling conflicts -->
-                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding IngredientsList}">
-                                <BindableLayout.ItemTemplate>
-                                    <DataTemplate x:DataType="model:Ingredient">
-                                        <Label Text="{Binding Name}" Padding="10,5" HorizontalTextAlignment="Center"/>
-                                    </DataTemplate>
-                                </BindableLayout.ItemTemplate>
+                                        NumberOfTapsRequired="2" />
+                                    </Label.GestureRecognizers>
+                                </Label>
+                                <!-- Inner list without nested scrolling conflicts -->
+
+                                <VerticalStackLayout BindableLayout.ItemsSource="{Binding IngredientsList}">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="model:Ingredient">
+                                            <Label Text="{Binding Name}" Padding="10,5" HorizontalTextAlignment="Center"/>
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </VerticalStackLayout>
+
+                                <!--<Label Text="{Binding Ingredients}" HorizontalTextAlignment="Center"/>-->
+                                <Button Text="Delete" WidthRequest="120" Command="{Binding Source={x:Reference ThisFavouritesPage}, Path=BindingContext.DeletePotionCommand}" CommandParameter="{Binding .}" BackgroundColor="{StaticResource BrightRed}" />
                             </VerticalStackLayout>
-                            <!--<Label Text="{Binding Ingredients}" HorizontalTextAlignment="Center"/>-->
-                        <Button Text="Delete" WidthRequest="120" Command="{Binding Source={x:Reference ThisFavouritesPage}, Path=BindingContext.DeletePotionCommand}" CommandParameter="{Binding .}" BackgroundColor="{StaticResource BrightRed}" />
-                    </VerticalStackLayout>
-                    </Border>
-                </DataTemplate>
+                        </Border>
+                    </DataTemplate>
                 </CollectionView.ItemTemplate>
             </CollectionView>
 
-
-            <Label Text="Ingredients:" Grid.Row="2" Grid.Column="0"/>
-            <Border Stroke="#C49B33"
-       StrokeThickness="2"
-       Padding="10"
-       BackgroundColor="Transparent">
-
-                <!-- Optional: Add rounded corners -->
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="10" />
-                </Border.StrokeShape>
-                <CollectionView ItemsSource="{Binding ViewPotionIngredients}">
-                    <CollectionView.EmptyView>
-                        <Label Text="No selected potion." />
-                    </CollectionView.EmptyView>
-                    <CollectionView.ItemTemplate>
-                        <DataTemplate x:DataType="model:Potion">
-
-                        <VerticalStackLayout>
-                            <Label Text="{Binding .}" />
-                            <Label Text="{Binding Ingredients}" />
-                        </VerticalStackLayout>
-                        
-
-
-                    </DataTemplate>
-                    </CollectionView.ItemTemplate>
-                </CollectionView>
-            </Border>
-
-    </VerticalStackLayout>
+        </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

@@ -14,21 +14,24 @@
             Spacing="25">
             <Entry Text="{Binding SearchParam}" Placeholder="Enter search term here"/>
 
-            <Button x:Name="ButtonSearch" Text="Search" Command="{Binding SearchPotionsCommand}" BackgroundColor="{StaticResource Emerald}"/>
-
+            <Button x:Name="ButtonSearch" Text="Search" Command="{Binding SearchPotionsCommand}" Style="{StaticResource GreenButton}" WidthRequest="200"/>
+            <Label Text="Your Search Results" Style="{StaticResource Headline}"/>
+            <Label Text="Double tap on a search result to save" FontSize="Subtitle" HorizontalOptions="Center"/>
             <CollectionView ItemsSource="{Binding PotionSearchResults}">
+                <CollectionView.EmptyView>
+                    <Label Text="No search results." />
+                </CollectionView.EmptyView>
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="Models:Potion">
-                        <HorizontalStackLayout>
+                        <VerticalStackLayout>
                             <Label
                                 Text="{Binding Name}">
                                 <Label.GestureRecognizers>
                                     <TapGestureRecognizer Command="{Binding Source={x:Reference ThisMainPage}, Path=BindingContext.AddPotionCommand}"
                                                           CommandParameter="{Binding .}"
-                                      NumberOfTapsRequired="1" />
+                                      NumberOfTapsRequired="2" />
                                 </Label.GestureRecognizers>
                             </Label>
-
 
                             <!--<Button
                                 Text="Select"
@@ -37,7 +40,7 @@
 
                             <!--<Label Text="{Binding Ingredients}" />-->
 
-                        </HorizontalStackLayout>
+                        </VerticalStackLayout>
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
             </CollectionView>
@@ -54,7 +57,7 @@
                 </Border.StrokeShape>
                 <Grid RowDefinitions="50,*" ColumnDefinitions="*">
                     <Label Text="Saved Potion Recipes" Grid.Row="0" Grid.Column="0" Style="{StaticResource SubHeadline}"/>
-                    <CollectionView ItemsSource="{Binding SavedPotionsToMake}" Grid.Row="1" Grid.Column="0">
+                    <CollectionView ItemsSource="{Binding SavedPotionsToMake}" Grid.Row="1" Grid.Column="0" Margin="10">
                         <CollectionView.EmptyView>
                             <Label Text="No saved potions." />
                         </CollectionView.EmptyView>

@@ -126,6 +126,14 @@ namespace HarryPotterPotions.ViewModels
         }
 
 
+        [RelayCommand]
+        public async Task PlaceOrder()
+        {             
+            await _sqlService.ClearShoppingCartAsync();
+            _repository.ClearShoppingCart();
+            SeeItemsAsync(); // Refresh the inventory to reflect the cleared cart
+        }
+
 
         //private void CalculateTotalPriceShoppingCart()
         //{

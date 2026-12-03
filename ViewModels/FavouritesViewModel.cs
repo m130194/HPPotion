@@ -50,6 +50,7 @@ namespace HarryPotterPotions.ViewModels
             var potions = await _sqlService.BrowsePotionsAsync();
             foreach (var potion in potions)
             {
+                potion.IngredientsList = potion.CreateIngredientList(potion.Ingredients);
                 SavedPotionsToMake.Add(potion);
             }
         }

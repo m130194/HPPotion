@@ -67,8 +67,8 @@ namespace HarryPotterPotions.Services
 
                     foreach (var stringIngredient in stringIngredients)
                     {
-                        Ingredient ingredient = new Ingredient(stringIngredient);
-                        potion.IngredientsList.Add(ingredient);
+                        //Ingredient ingredient = new Ingredient(stringIngredient);
+                        potion.IngredientsList.Add(stringIngredient);
                     }
                     ;
                     potions.Add(potion);

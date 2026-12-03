@@ -33,6 +33,25 @@ namespace HarryPotterPotions.Models
             Name = name;
             Ingredients = ingredients;
         }
+
+        public List<Ingredient> CreateIngredientList(string ingredientString)
+        {
+            if (!string.IsNullOrWhiteSpace(ingredientString))
+            {
+                var listOfIngredients = ingredientString
+                    .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
+                    .Select(i => i.Trim())
+                    .Where(i => !string.IsNullOrEmpty(i));
+
+                foreach (var stringIngredient in listOfIngredients)
+                {
+                    Ingredient ingredient = new Ingredient(stringIngredient);
+                    IngredientsList.Add(ingredient);
+                }
+
+            }
+            return IngredientsList;
+        }
     }
 
 }
