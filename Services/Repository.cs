@@ -14,7 +14,7 @@ namespace HarryPotterPotions.Services
 {
     public class Repository
     {
-        private readonly SQLService _sqlService;
+
 
 
         /// <summary>
@@ -28,7 +28,7 @@ namespace HarryPotterPotions.Services
         public ObservableCollection<CartItem> Inventory { get; } = new();
 
         /// <summary>
-        /// "A list of all of the ingredients that my app knows about in a general form"
+        /// "A list of all of the ingredients and their allocated prices that my app knows about in a general form"
         /// </summary>
         public List<Ingredient> Ingredients { get; } = new();
 
@@ -45,10 +45,8 @@ namespace HarryPotterPotions.Services
         public Repository(SQLService SqlService)
         {
 
-            _sqlService = SqlService;
 
-
-            // Initialize the Ingredients collection with some sample ingredients
+            // Initialize the Ingredients collection with some sample ingredients and prices
             Ingredients = new List<Ingredient>()
             {
                 new Ingredient("Mandrake", 10),
@@ -97,13 +95,33 @@ namespace HarryPotterPotions.Services
             ShoppingCart.Remove(item);
         }
 
+        public void UpdateItemQuantityInShoppingCart(CartItem item, int newQuantity)
+        {
+            if (newQuantity <= 0)
+            {
+                ShoppingCart.Remove(item);
+            }
+            else
+            {
+                item.Quantity = newQuantity;
+            }
+        }
 
-        
+        public void ClearShoppingCart()
+        {
+            ShoppingCart.Clear();
+        }
+
 
         //Methods for SavedPotionsToMake
         public void AddPotionToSavedPotionsToMake(Potion newPotion)
         {
             SavedPotionsToMake.Add(newPotion);
+        }
+
+        public void RemovePotionFromSavedPotionsToMake(Potion potionToRemove)
+        {
+            SavedPotionsToMake.Remove(potionToRemove);
         }
 
 

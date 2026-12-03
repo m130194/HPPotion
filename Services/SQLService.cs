@@ -26,6 +26,14 @@ namespace HarryPotterPotions.Services
                         Environment.SpecialFolder.LocalApplicationData), "items.db"
                     );
 
+//#if DEBUG
+//                // Delete the existing database on every debug launch
+//                if (File.Exists(databasePath))
+//                {
+//                    File.Delete(databasePath);
+//                }
+//#endif
+
                 //pass in database path
                 _connection = new SQLiteAsyncConnection(databasePath);
 
@@ -71,6 +79,12 @@ namespace HarryPotterPotions.Services
         {
             await InitAsync();
             return await _connection.DeleteAsync(item);
+        }
+
+        public async Task<int> DeletePotionAsync(Potion potion)
+        {
+            await InitAsync();
+            return await _connection.DeleteAsync(potion);
         }
 
         public async Task<CartItem> ReadItemAsync(int id)

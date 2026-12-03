@@ -24,8 +24,20 @@
                 <BoxView Grid.Row="1" HeightRequest="30" />
 
                 <CollectionView Grid.Row="2" ItemsSource="{Binding ShoppingCart}">
+                    <CollectionView.Header>
+                        <Grid ColumnDefinitions="40,40,*,3*,2*,60" Margin="0,8" HeightRequest="40" ColumnSpacing="8">
+                            <!--<Label Text="Click" Grid.Column="0"  />
+                            <Label Text="Adjust" Grid.Column="1"  />-->
+                            <Label Text="Qty" Grid.Column="2"  />
+                            <Label Text="Name" Grid.Column="3" />
+                            <Label Text="Price" Grid.Column="4" />
+                            <Label Text="Delete" Grid.Column="5" />
+                        </Grid>
+                    </CollectionView.Header>                    
                     <CollectionView.EmptyView>
-                        <Label Text="No items in shopping cart." />
+                        <Label Text="No items in cart." 
+                            HorizontalOptions="Center" 
+                            VerticalOptions="Center" />
                     </CollectionView.EmptyView>
                     <CollectionView.ItemTemplate>
                         <DataTemplate x:DataType="models:CartItem">
@@ -81,16 +93,7 @@
                         </DataTemplate>
                     </CollectionView.ItemTemplate>
 
-                    <CollectionView.Header>
-                        <Grid ColumnDefinitions="40,40,*,3*,2*,60" Margin="0,8" HeightRequest="40" ColumnSpacing="8">
-                            <!--<Label Text="Click" Grid.Column="0"  />
-                            <Label Text="Adjust" Grid.Column="1"  />-->
-                            <Label Text="Qty" Grid.Column="2"  />
-                            <Label Text="Name" Grid.Column="3" />
-                            <Label Text="Price" Grid.Column="4" />
-                            <Label Text="Delete" Grid.Column="5" />
-                        </Grid>
-                    </CollectionView.Header>
+
 
                     <CollectionView.FooterTemplate>
 

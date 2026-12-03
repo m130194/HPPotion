@@ -57,7 +57,7 @@ namespace HarryPotterPotions.Services
                     Name = Name,
                     Ingredients = Ingredients
                 };
-                
+
                 if (!string.IsNullOrWhiteSpace(Ingredients))
                 {
                     var stringIngredients = Ingredients

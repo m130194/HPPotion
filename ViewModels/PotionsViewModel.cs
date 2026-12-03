@@ -64,28 +64,36 @@ namespace HarryPotterPotions.ViewModels
 
 
         [RelayCommand]
-        public void AddPotion(Potion selectedPotion) 
+        public async Task AddPotion(Potion selectedPotion) 
         {
             if (selectedPotion != null)
             {
-                //_repository.AddPotionToSavedPotionsToMake(_selectedPotion);
-                SavedPotionsToMake.Add(selectedPotion);
-                _sqlService.AddPotionAsync(selectedPotion);
+                
+                //SavedPotionsToMake.Add(selectedPotion);
+                int result = await _sqlService.AddPotionAsync(selectedPotion);
+                if (result > 0)
+                {
+                    _repository.AddPotionToSavedPotionsToMake(selectedPotion);
+                }
             }
         }
 
         [RelayCommand]
-        public void DeletePotion(Potion selectedPotion)
+        public async Task DeletePotion(Potion selectedPotion)
         {
             if (selectedPotion != null)
             {
-                SavedPotionsToMake.Remove(selectedPotion);
+                int result = await _sqlService.DeletePotionAsync(selectedPotion);
+                if (result > 0)
+                {
+                    _repository.RemovePotionFromSavedPotionsToMake(selectedPotion);
+                }
             }
         }
 
         public async Task SeePotionsAsync()
         {
-            //SavedPotionsToMake.Clear();
+            SavedPotionsToMake.Clear();
             var potions = await _sqlService.BrowsePotionsAsync();
             foreach (var potion in potions)
             {

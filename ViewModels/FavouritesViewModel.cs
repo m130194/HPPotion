@@ -29,8 +29,6 @@ namespace HarryPotterPotions.ViewModels
         public ObservableCollection<Potion> SavedPotionsToMake =>
             _repository.SavedPotionsToMake;
 
-        public ObservableCollection<Potion> ViewPotionIngredients = new();
-
 
         //public Command TapViewPotionCommand { get; private set; }
         //public Command DeletePotionCommand { get; private set; }
@@ -48,7 +46,7 @@ namespace HarryPotterPotions.ViewModels
 
         public async Task SeePotionsAsync()
         {
-            //SavedPotionsToMake.Clear();
+            SavedPotionsToMake.Clear();
             var potions = await _sqlService.BrowsePotionsAsync();
             foreach (var potion in potions)
             {
@@ -61,14 +59,6 @@ namespace HarryPotterPotions.ViewModels
         //    _selectedPotion = selectedPotion;
         //}
 
-        [RelayCommand]
-        public void ViewPotion(Potion selectedPotion) 
-        {
-            if (selectedPotion != null)
-            {
-                ViewPotionIngredients.Add(selectedPotion);
-            }
-        }
 
         [RelayCommand]
         public void DeletePotion(Potion selectedPotion)

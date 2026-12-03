@@ -13,7 +13,7 @@ namespace HarryPotterPotions.Models
     public class Potion
     {
 
-        public string Id { get; set; }
+        public string Id { get; set; } = String.Empty;
         public string Name { get; set; } = String.Empty;
         public string Ingredients { get; set; } = String.Empty;
 

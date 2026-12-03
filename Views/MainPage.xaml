@@ -14,7 +14,7 @@
             Spacing="25">
             <Entry Text="{Binding SearchParam}" Placeholder="Enter search term here"/>
 
-            <Button x:Name="ButtonSearch" Text="Search" Command="{Binding SearchPotionsCommand}" />
+            <Button x:Name="ButtonSearch" Text="Search" Command="{Binding SearchPotionsCommand}" BackgroundColor="{StaticResource Emerald}"/>
 
             <CollectionView ItemsSource="{Binding PotionSearchResults}">
                 <CollectionView.ItemTemplate>
@@ -43,38 +43,37 @@
             </CollectionView>
 
             <!--<Button Text="Add Potion to Saved Potions" Command="{Binding ButtonAddPotionCommand}" />-->
-            <Border Stroke="#C49B33"
+            <Border Stroke="{StaticResource Gold}"
         StrokeThickness="2"
         Padding="10"
-        BackgroundColor="Transparent">
+        BackgroundColor="{StaticResource Gold}">
 
                 <!-- Optional: Add rounded corners -->
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="10" />
                 </Border.StrokeShape>
                 <Grid RowDefinitions="50,*" ColumnDefinitions="*">
-                <Label Text="Saved Potion Recipes" Grid.Row="0" Grid.Column="0" Style="{StaticResource SubHeadline}"/>
-            <CollectionView ItemsSource="{Binding SavedPotionsToMake}" Grid.Row="1" Grid.Column="0">
-                <CollectionView.EmptyView>
-                    <Label Text="No saved potions." />
-                </CollectionView.EmptyView>
-                <CollectionView.ItemTemplate>
-                    <DataTemplate x:DataType="Models:Potion">
+                    <Label Text="Saved Potion Recipes" Grid.Row="0" Grid.Column="0" Style="{StaticResource SubHeadline}"/>
+                    <CollectionView ItemsSource="{Binding SavedPotionsToMake}" Grid.Row="1" Grid.Column="0">
+                        <CollectionView.EmptyView>
+                            <Label Text="No saved potions." />
+                        </CollectionView.EmptyView>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="Models:Potion">
 
-                            <Grid RowDefinitions="*"
+                                <Grid RowDefinitions="*"
                               ColumnDefinitions="*,100"
                               RowSpacing="10"
                               ColumnSpacing="10">
-                            <Label Text="{Binding Name}" Grid.Row="0" Grid.Column="0"/>
-                            <Button Text="Delete" Command="{Binding Source={x:Reference ThisMainPage}, Path=BindingContext.DeletePotionCommand}" CommandParameter="{Binding .}" BackgroundColor="Red" Grid.Row="0" Grid.Column="1" />
-                        </Grid>
-                            
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
+                                    <Label Text="{Binding Name}" Grid.Row="0" Grid.Column="0"/>
+                                    <Button Text="Delete" Command="{Binding Source={x:Reference ThisMainPage}, Path=BindingContext.DeletePotionCommand}" CommandParameter="{Binding .}" BackgroundColor="{StaticResource BrightRed}" Grid.Row="0" Grid.Column="1" />
+                                </Grid>
+
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
                 </Grid>
             </Border>
-            <Button Text="Go to Shopping List" Clicked="OnGoToShoppingListClicked" />
         </VerticalStackLayout>
     </ScrollView>
 

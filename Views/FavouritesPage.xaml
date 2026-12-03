@@ -12,14 +12,27 @@
     <VerticalStackLayout>
 
             <Label Text="Saved Potion Recipes" Style="{StaticResource Headline}"/>
-            
-            <CollectionView ItemsSource="{Binding SavedPotionsToMake}" >
+
+            <CollectionView ItemsSource="{Binding SavedPotionsToMake}" Margin="30,0">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="20" />
+                </CollectionView.ItemsLayout>
                 <CollectionView.EmptyView>
                     <Label Text="No saved potions." />
                 </CollectionView.EmptyView>
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="model:Potion">
-                    <VerticalStackLayout>
+                        <Border Stroke="#EEBA30"
+StrokeThickness="2"
+Padding="10"
+                                
+BackgroundColor="#EEBA30">
+
+                            <!-- Optional: Add rounded corners -->
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10" />
+                            </Border.StrokeShape>
+                            <VerticalStackLayout>
 
                         <Label Text="{Binding Name}" Style="{StaticResource SubHeadline}">
                             <Label.GestureRecognizers>
@@ -28,9 +41,18 @@
                                         NumberOfTapsRequired="1" />
                             </Label.GestureRecognizers>
                         </Label>
-                        <Label Text="{Binding Ingredients}" HorizontalTextAlignment="Center"/>
-                        <Button Text="Delete" WidthRequest="120" Command="{Binding Source={x:Reference ThisFavouritesPage}, Path=BindingContext.DeletePotionCommand}" CommandParameter="{Binding .}" BackgroundColor="DarkRed" />
+                            <!-- Inner list without nested scrolling conflicts -->
+                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding IngredientsList}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="model:Ingredient">
+                                        <Label Text="{Binding Name}" Padding="10,5" HorizontalTextAlignment="Center"/>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+                            <!--<Label Text="{Binding Ingredients}" HorizontalTextAlignment="Center"/>-->
+                        <Button Text="Delete" WidthRequest="120" Command="{Binding Source={x:Reference ThisFavouritesPage}, Path=BindingContext.DeletePotionCommand}" CommandParameter="{Binding .}" BackgroundColor="{StaticResource BrightRed}" />
                     </VerticalStackLayout>
+                    </Border>
                 </DataTemplate>
                 </CollectionView.ItemTemplate>
             </CollectionView>

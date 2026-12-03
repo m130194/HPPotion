@@ -76,17 +76,6 @@ namespace HarryPotterPotions.ViewModels
         }
 
 
-        [RelayCommand]
-        public async Task SaveItemAsync(CartItem newItem)
-        {
-            ShoppingCart.Add(newItem);
-            int result = await _sqlService.AddItemAsync(newItem);
-            if (result != 1)
-            {
-                ShoppingCart.Remove(newItem);
-                //add some error handling here, maybe a message box to the user
-            }
-        }
 
         [RelayCommand]
         public async Task RemoveItemAsync(CartItem item)
@@ -97,7 +86,7 @@ namespace HarryPotterPotions.ViewModels
             int result = await _sqlService.DeleteItemAsync(item);
             if (result == 1)
             {
-                ShoppingCart.Remove(item);
+                _repository.RemoveItemFromShoppingCart(item);
             }
         }
 
@@ -108,14 +97,14 @@ namespace HarryPotterPotions.ViewModels
             int itemId = item.Id;
             int newQuantity = (item.Quantity + 1); // Assuming you want to increase the quantity by 1
             int result = await _sqlService.UpdateItemQuantityByIdAsync(itemId, newQuantity);
-            if (result != 0)
+            if (result ==1)
             {
-                item.Quantity = newQuantity;
+                _repository.UpdateItemQuantityInShoppingCart(item, newQuantity);
             }
-            if (result == 0)
-            {
-                // Handle the error, e.g., show a message to the user
-            }
+            //if (result == 0)
+            //{
+            //    // Handle the error, e.g., show a message to the user
+            //}
             SeeItemsAsync(); // Refresh the inventory to reflect the updated quantity
         }
 
@@ -125,9 +114,9 @@ namespace HarryPotterPotions.ViewModels
             int itemId = item.Id;
             int newQuantity = (item.Quantity - 1); // Assuming you want to increase the quantity by 1
             int result = await _sqlService.UpdateItemQuantityByIdAsync(itemId, newQuantity);
-            if (result != 0)
+            if (result == 1)
             {
-                item.Quantity = newQuantity;
+                _repository.UpdateItemQuantityInShoppingCart(item, newQuantity);
             }
             if (result == 0)
             {

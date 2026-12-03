@@ -11,7 +11,7 @@
     
 
     <TabBar>
-        <Tab Title="Search Potions">
+        <Tab Title="Search" Shell.FlyoutHeight="200">
             <ShellContent
                 Title="Search"
                 ContentTemplate="{DataTemplate views:MainPage}"
@@ -23,7 +23,7 @@
                 ContentTemplate="{DataTemplate views:FavouritesPage}"
                 Route="FavouritesPage" />
         </Tab>
-        <Tab Title="Online Shop">
+        <Tab Title="Shop">
             <ShellContent
                 Title="Shop"
                 ContentTemplate="{DataTemplate views:ShopPage}"
