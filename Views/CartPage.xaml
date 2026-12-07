@@ -25,13 +25,13 @@
 
                 <CollectionView Grid.Row="2" ItemsSource="{Binding ShoppingCart}" Margin="10,0">
                     <CollectionView.Header>
-                        <Grid ColumnDefinitions="40,40,*,3*,2*,60" Margin="0,8" HeightRequest="40" ColumnSpacing="8">
+                        <Grid ColumnDefinitions="40,40,*,3*,2*,40" Margin="0,8" HeightRequest="40" ColumnSpacing="8">
                             <!--<Label Text="Click" Grid.Column="0"  />
                             <Label Text="Adjust" Grid.Column="1"  />-->
-                            <Label Text="Qty" Grid.Column="2"  />
-                            <Label Text="Name" Grid.Column="3" />
-                            <Label Text="Price" Grid.Column="4" />
-                            <Label Text="Delete" Grid.Column="5" />
+                            <Label Text="Qty" Grid.Column="2" LineBreakMode="WordWrap"/>
+                            <Label Text="Name" Grid.Column="3" LineBreakMode="WordWrap"/>
+                            <Label Text="Price" Grid.Column="4" LineBreakMode="WordWrap"/>
+                            <!--<Label Text="Delete" Grid.Column="5" LineBreakMode="WordWrap"/>-->
                         </Grid>
                     </CollectionView.Header>                    
                     <CollectionView.EmptyView>
@@ -42,7 +42,7 @@
                     <CollectionView.ItemTemplate>
                         <DataTemplate x:DataType="models:CartItem">
                             <Grid RowDefinitions="100"
-                                  ColumnDefinitions="50,50,*,3*,2*,60"
+                                  ColumnDefinitions="40,40,*,3*,2*,40"
                                   RowSpacing="1"
                                   ColumnSpacing="10"
                                   Margin="1"
@@ -81,11 +81,12 @@
                                 <Label 
                                         Text="{Binding Quantity}" 
                                         Grid.Column="2" 
-                                        Grid.Row="0"/>
+                                        Grid.Row="0"
+                                        LineBreakMode="WordWrap"/>
 
                                 <!--<Entry Placeholder="{Binding Quantity}" Text="{Binding Source={x:Reference ThisCartPage}, Mode=TwoWay, Path=CommandParameter.Quantity}" Grid.Column="1" Grid.Row="0"/>-->
-                                <Label Text="{Binding IngredientName}" Grid.Column="3" Grid.Row="0"/>
-                                <Label Text="{Binding Price, StringFormat='$ {0:F2}'}" Grid.Column="4" Grid.Row="0"/>
+                                <Label Text="{Binding IngredientName}" Grid.Column="3" Grid.Row="0" LineBreakMode="WordWrap"/>
+                                <Label Text="{Binding Price, StringFormat='$ {0:F2}'}" Grid.Column="4" Grid.Row="0" LineBreakMode="WordWrap"/>
                                 <Button Text="🗑"
                                         Command="{Binding Source={x:Reference ThisCartPage}, Path=BindingContext.RemoveItemCommand}"
                                         CommandParameter="{Binding .}"
@@ -103,12 +104,13 @@
                     <CollectionView.FooterTemplate>
 
                         <DataTemplate x:DataType="x:Int32">
-                            <Grid ColumnDefinitions="40,40,*,3*,2*,60" Margin="0,8" HeightRequest="40" ColumnSpacing="8">
+                            <Grid ColumnDefinitions="40,40,*,3*,2*,40" Margin="0,8" HeightRequest="40" ColumnSpacing="8">
                                 <Label 
                                     Text="{Binding Source={x:Reference ThisCartPage}, Path=BindingContext.TotalCartPrice, StringFormat='Cart total $ {0:F2}'}" 
                                     Grid.Column="3" 
                                     Grid.ColumnSpan="3"
-                                    Style="{StaticResource SubHeadline}"/>
+                                    Style="{StaticResource SubHeadline}"
+                                    LineBreakMode="WordWrap"/>
                             </Grid>
                         </DataTemplate>
 
@@ -116,8 +118,8 @@
                 <!--it looks like you were missing this closing collectionview-->   
                 </CollectionView>
             </Grid>
-            <Button Text="Place Order"
-                    Command="{Binding Source={x:Reference ThisCartPage}, Path=BindingContext.PlaceOrderCommand}"
+            <Button Text="Purchase all items"
+                    Command="{Binding Source={x:Reference ThisCartPage}, Path=BindingContext.PurchaseAllItemsInShoppingCartCommand}"
                     Grid.Column="0" Grid.Row="4"
                     Style="{StaticResource GreenButton}"
                     WidthRequest="200"/>

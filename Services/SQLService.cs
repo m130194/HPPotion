@@ -78,7 +78,6 @@ namespace HarryPotterPotions.Services
         public async Task<int> UpdateCartItemsPurchasedOrderStatus(CartItem item)
         {
             await InitAsync();
-            item.PurchasedOrderStatus = true;
             return await _connection.UpdateAsync(item);
         }
 

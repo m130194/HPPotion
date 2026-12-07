@@ -107,6 +107,11 @@ namespace HarryPotterPotions.Services
             }
         }
 
+        public void UpdateCartItemPurchaseStatusToTrue(CartItem item)
+        {
+            item.PurchasedOrderStatus = true;
+        }
+
         public void ClearShoppingCart()
         {
             ShoppingCart.Clear();

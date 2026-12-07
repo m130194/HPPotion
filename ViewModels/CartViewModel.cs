@@ -71,7 +71,10 @@ namespace HarryPotterPotions.ViewModels
             var items = await _sqlService.BrowseItemsAsync();
             foreach (var item in items)
             {
-                ShoppingCart.Add(item);
+                if (item.PurchasedOrderStatus == false) // Only add items not paid for
+                {
+                    ShoppingCart.Add(item);
+                }
             }
         }
 
@@ -127,23 +130,18 @@ namespace HarryPotterPotions.ViewModels
 
 
         [RelayCommand]
-        public async Task PlaceOrder()
+        public async Task PurchaseAllItemsInShoppingCart()
         {             
             foreach (CartItem item in ShoppingCart)
             {
                 int updateResult = await _sqlService.UpdateCartItemsPurchasedOrderStatus(item);
                 if (updateResult == 1)
                 {
-                    int deleteResult = await _sqlService.DeleteItemAsync(item);
-                    if (deleteResult == 1)
-                    {
-                        _repository.RemoveItemFromShoppingCart(item);
-                    }
-
-
+                    _repository.UpdateCartItemPurchaseStatusToTrue(item);
                 }
+                
             }
-            
+            _repository.ClearShoppingCart();
 
         }
 
