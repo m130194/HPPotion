@@ -39,11 +39,10 @@ namespace HarryPotterPotions
                     fonts.AddFont("texturina-latin-400-normal.ttf", "Texturina");
                 });
 
-
+            builder.Services.AddSingleton<IPreferences>(Preferences.Default);
             builder.Services.AddSingleton<Repository>();
             builder.Services.AddSingleton<SQLService>();
             builder.Services.AddSingleton<APIService>();
-            builder.Services.AddSingleton<PreferencesService>();
             builder.Services.AddTransient<PotionsViewModel>();
             builder.Services.AddTransient<ShopViewModel>();
             builder.Services.AddTransient<CartViewModel>();

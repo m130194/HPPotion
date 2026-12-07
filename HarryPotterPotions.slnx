@@ -1,3 +1,6 @@
 <Solution>
-  <Project Path="HarryPotterPotions.csproj" />
+  <Project Path="../HPPotionsCoreClassLibrary/HarryPotterPotions.Core.csproj" Id="83689ff7-f8de-47af-8457-30bf5fe69b94" />
+  <Project Path="HarryPotterPotions.csproj">
+    <Deploy Solution="Release|*" />
+  </Project>
 </Solution>

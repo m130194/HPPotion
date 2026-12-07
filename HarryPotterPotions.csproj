@@ -67,9 +67,6 @@
 
 	<ItemGroup>
 	  <Compile Remove="MainPage.xaml.cs" />
-	  <Compile Remove="Models\Cart.cs" />
-	  <Compile Remove="Models\Item.cs" />
-	  <Compile Remove="ViewModels\PreferencesViewModel.cs" />
 	  <Compile Remove="Views\InventoryView.xaml.cs" />
 	</ItemGroup>
 
@@ -92,6 +89,10 @@
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
 		<PackageReference Include="sqlite-net-pcl" Version="1.11.285" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\HPPotionsCoreClassLibrary\HarryPotterPotions.Core.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>
